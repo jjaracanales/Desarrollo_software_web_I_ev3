@@ -1,9 +1,14 @@
 package com.colegio.practicas.controller;
 
 import com.colegio.practicas.model.Estudiante;
+import com.colegio.practicas.model.Usuario;
 import com.colegio.practicas.repository.EstudianteRepository;
+import com.colegio.practicas.repository.UsuarioRepository;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -18,6 +23,8 @@ import java.util.List;
 public class EstudianteController {
 
     private final EstudianteRepository estudianteRepository;
+    private final UsuarioRepository usuarioRepository;
+    private final PasswordEncoder passwordEncoder;
 
     /**
      * Obtener todos los estudiantes
@@ -36,5 +43,26 @@ public class EstudianteController {
         return estudianteRepository.findById(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
+    }
+
+    /**
+     * Crear nuevo estudiante
+     */
+    @PostMapping
+    public ResponseEntity<Estudiante> crearEstudiante(@Valid @RequestBody Estudiante estudiante) {
+        // Crear usuario asociado si no existe
+        if (estudiante.getUsuario() == null || estudiante.getUsuario().getId() == null) {
+            Usuario usuario = new Usuario();
+            usuario.setUsername(estudiante.getEmail().split("@")[0]); // Username basado en email
+            usuario.setPassword(passwordEncoder.encode("password123")); // Contraseña por defecto
+            usuario.setRol("ESTUDIANTE");
+            usuario.setEmail(estudiante.getEmail());
+            usuario.setActivo(true);
+            usuario = usuarioRepository.save(usuario);
+            estudiante.setUsuario(usuario);
+        }
+        
+        Estudiante nuevoEstudiante = estudianteRepository.save(estudiante);
+        return new ResponseEntity<>(nuevoEstudiante, HttpStatus.CREATED);
     }
 }

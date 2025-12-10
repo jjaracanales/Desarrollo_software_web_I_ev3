@@ -54,6 +54,7 @@ public class PracticaDTO {
     private String jefeDirectoEmail;
     private String jefeDirectoTelefono;
 
+    private Long empresaId; // ID de la empresa para edición
     private String empresaNombre;
     private String empresaDireccion;
     private String empresaTelefono;

@@ -2,7 +2,9 @@ package com.colegio.practicas.controller;
 
 import com.colegio.practicas.model.Empresa;
 import com.colegio.practicas.repository.EmpresaRepository;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -36,5 +38,14 @@ public class EmpresaController {
         return empresaRepository.findById(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
+    }
+
+    /**
+     * Crear nueva empresa
+     */
+    @PostMapping
+    public ResponseEntity<Empresa> crearEmpresa(@Valid @RequestBody Empresa empresa) {
+        Empresa nuevaEmpresa = empresaRepository.save(empresa);
+        return new ResponseEntity<>(nuevaEmpresa, HttpStatus.CREATED);
     }
 }

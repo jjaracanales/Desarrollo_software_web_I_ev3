@@ -1,9 +1,14 @@
 package com.colegio.practicas.controller;
 
 import com.colegio.practicas.model.ProfesorSupervisor;
+import com.colegio.practicas.model.Usuario;
 import com.colegio.practicas.repository.ProfesorSupervisorRepository;
+import com.colegio.practicas.repository.UsuarioRepository;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -18,6 +23,8 @@ import java.util.List;
 public class ProfesorSupervisorController {
 
     private final ProfesorSupervisorRepository profesorRepository;
+    private final UsuarioRepository usuarioRepository;
+    private final PasswordEncoder passwordEncoder;
 
     /**
      * Obtener todos los profesores supervisores
@@ -36,5 +43,26 @@ public class ProfesorSupervisorController {
         return profesorRepository.findById(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
+    }
+
+    /**
+     * Crear nuevo profesor supervisor
+     */
+    @PostMapping
+    public ResponseEntity<ProfesorSupervisor> crearProfesor(@Valid @RequestBody ProfesorSupervisor profesor) {
+        // Crear usuario asociado si no existe
+        if (profesor.getUsuario() == null || profesor.getUsuario().getId() == null) {
+            Usuario usuario = new Usuario();
+            usuario.setUsername(profesor.getEmail().split("@")[0]); // Username basado en email
+            usuario.setPassword(passwordEncoder.encode("password123")); // Contraseña por defecto
+            usuario.setRol("PROFESOR");
+            usuario.setEmail(profesor.getEmail());
+            usuario.setActivo(true);
+            usuario = usuarioRepository.save(usuario);
+            profesor.setUsuario(usuario);
+        }
+        
+        ProfesorSupervisor nuevoProfesor = profesorRepository.save(profesor);
+        return new ResponseEntity<>(nuevoProfesor, HttpStatus.CREATED);
     }
 }

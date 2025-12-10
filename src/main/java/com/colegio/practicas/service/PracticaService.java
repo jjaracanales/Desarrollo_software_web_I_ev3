@@ -189,6 +189,7 @@ public class PracticaService {
         dto.setJefeDirectoTelefono(practica.getJefeDirecto().getTelefono());
 
         // Información de la empresa
+        dto.setEmpresaId(practica.getJefeDirecto().getEmpresa().getId());
         dto.setEmpresaNombre(practica.getJefeDirecto().getEmpresa().getNombre());
         dto.setEmpresaDireccion(practica.getJefeDirecto().getEmpresa().getDireccion());
         dto.setEmpresaTelefono(practica.getJefeDirecto().getEmpresa().getTelefono());

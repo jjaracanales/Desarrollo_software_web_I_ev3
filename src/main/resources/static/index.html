@@ -91,30 +91,42 @@
                     <div class="form-row">
                         <div class="form-group">
                             <label for="estudianteId">Estudiante *</label>
-                            <select id="estudianteId" name="estudianteId" required>
-                                <option value="">Seleccione un estudiante</option>
-                            </select>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <select id="estudianteId" name="estudianteId" required style="flex: 1;">
+                                    <option value="">Seleccione un estudiante</option>
+                                </select>
+                                <button type="button" class="btn btn-secondary btn-sm" onclick="abrirModalEstudiante()" title="Agregar nuevo estudiante" style="padding: 0.75rem 1rem;">➕</button>
+                            </div>
                         </div>
                         <div class="form-group">
                             <label for="profesorSupervisorId">Profesor Supervisor *</label>
-                            <select id="profesorSupervisorId" name="profesorSupervisorId" required>
-                                <option value="">Seleccione un profesor</option>
-                            </select>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <select id="profesorSupervisorId" name="profesorSupervisorId" required style="flex: 1;">
+                                    <option value="">Seleccione un profesor</option>
+                                </select>
+                                <button type="button" class="btn btn-secondary btn-sm" onclick="abrirModalProfesor()" title="Agregar nuevo profesor" style="padding: 0.75rem 1rem;">➕</button>
+                            </div>
                         </div>
                     </div>
 
                     <div class="form-row">
                         <div class="form-group">
                             <label for="empresaSelect">Empresa *</label>
-                            <select id="empresaSelect" required>
-                                <option value="">Seleccione una empresa</option>
-                            </select>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <select id="empresaSelect" required style="flex: 1;">
+                                    <option value="">Seleccione una empresa</option>
+                                </select>
+                                <button type="button" class="btn btn-secondary btn-sm" onclick="abrirModalEmpresa()" title="Agregar nueva empresa" style="padding: 0.75rem 1rem;">➕</button>
+                            </div>
                         </div>
                         <div class="form-group">
                             <label for="jefeDirectoId">Jefe Directo *</label>
-                            <select id="jefeDirectoId" name="jefeDirectoId" required disabled>
-                                <option value="">Primero seleccione una empresa</option>
-                            </select>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <select id="jefeDirectoId" name="jefeDirectoId" required disabled style="flex: 1;">
+                                    <option value="">Primero seleccione una empresa</option>
+                                </select>
+                                <button type="button" class="btn btn-secondary btn-sm" id="btnAgregarJefe" onclick="abrirModalJefeDirecto()" title="Agregar nuevo jefe directo" style="padding: 0.75rem 1rem;" disabled>➕</button>
+                            </div>
                         </div>
                     </div>
 
@@ -189,12 +201,249 @@
     <div id="editModal" class="modal">
         <div class="modal-content modal-large glass-card">
             <div class="modal-header">
-                <h2>Editar Práctica</h2>
+                <h2>✏️ Editar Práctica</h2>
                 <button class="modal-close" id="closeEditModal">&times;</button>
             </div>
             <div class="modal-body">
                 <form id="editForm" class="form">
-                    <!-- Formulario similar al de creación -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editEstudianteId">Estudiante *</label>
+                            <select id="editEstudianteId" name="estudianteId" required>
+                                <option value="">Seleccione un estudiante</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="editProfesorSupervisorId">Profesor Supervisor *</label>
+                            <select id="editProfesorSupervisorId" name="profesorSupervisorId" required>
+                                <option value="">Seleccione un profesor</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editEmpresaSelect">Empresa *</label>
+                            <select id="editEmpresaSelect" required>
+                                <option value="">Seleccione una empresa</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="editJefeDirectoId">Jefe Directo *</label>
+                            <select id="editJefeDirectoId" name="jefeDirectoId" required>
+                                <option value="">Seleccione un jefe directo</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editFechaInicio">Fecha de Inicio *</label>
+                            <input type="date" id="editFechaInicio" name="fechaInicio" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editFechaTermino">Fecha de Término *</label>
+                            <input type="date" id="editFechaTermino" name="fechaTermino" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editEstado">Estado</label>
+                        <select id="editEstado" name="estado">
+                            <option value="PENDIENTE">Pendiente</option>
+                            <option value="EN_CURSO">En Curso</option>
+                            <option value="FINALIZADA">Finalizada</option>
+                            <option value="CANCELADA">Cancelada</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editDescripcionActividades">Descripción de Actividades * (mínimo 50 caracteres)</label>
+                        <textarea 
+                            id="editDescripcionActividades" 
+                            name="descripcionActividades" 
+                            rows="6" 
+                            required 
+                            minlength="50"
+                            placeholder="Describa las actividades que realizará durante la práctica profesional..."></textarea>
+                        <small class="char-counter" id="editCharCounter">0 / 50 caracteres mínimos</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editObservaciones">Observaciones</label>
+                        <textarea 
+                            id="editObservaciones" 
+                            name="observaciones" 
+                            rows="3"
+                            placeholder="Observaciones adicionales (opcional)"></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">💾 Guardar Cambios</button>
+                        <button type="button" class="btn btn-secondary" onclick="closeEditModal()">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Crear Estudiante -->
+    <div id="modalEstudiante" class="modal">
+        <div class="modal-content glass-card">
+            <div class="modal-header">
+                <h2>➕ Nuevo Estudiante</h2>
+                <button class="modal-close" onclick="cerrarModalEstudiante()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="formEstudiante" class="form">
+                    <div class="form-group">
+                        <label for="estNombreCompleto">Nombre Completo *</label>
+                        <input type="text" id="estNombreCompleto" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="estRut">RUT * (formato: 12345678-9)</label>
+                        <input type="text" id="estRut" pattern="^[0-9]{7,8}-[0-9Kk]$" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="estCarrera">Carrera *</label>
+                        <input type="text" id="estCarrera" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="estEmail">Email *</label>
+                        <input type="email" id="estEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="estTelefono">Teléfono</label>
+                        <input type="text" id="estTelefono" pattern="^\+?[0-9]{8,15}$">
+                    </div>
+                    <div class="form-group">
+                        <label for="estDireccion">Dirección</label>
+                        <textarea id="estDireccion" rows="2"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Guardar Estudiante</button>
+                        <button type="button" class="btn btn-secondary" onclick="cerrarModalEstudiante()">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Crear Empresa -->
+    <div id="modalEmpresa" class="modal">
+        <div class="modal-content glass-card">
+            <div class="modal-header">
+                <h2>➕ Nueva Empresa</h2>
+                <button class="modal-close" onclick="cerrarModalEmpresa()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="formEmpresa" class="form">
+                    <div class="form-group">
+                        <label for="empNombre">Nombre de la Empresa *</label>
+                        <input type="text" id="empNombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="empDireccion">Dirección *</label>
+                        <textarea id="empDireccion" rows="2" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="empTelefono">Teléfono *</label>
+                        <input type="text" id="empTelefono" pattern="^\+?[0-9]{8,15}$" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="empEmail">Email</label>
+                        <input type="email" id="empEmail">
+                    </div>
+                    <div class="form-group">
+                        <label for="empRubro">Rubro</label>
+                        <input type="text" id="empRubro">
+                    </div>
+                    <div class="form-group">
+                        <label for="empDescripcion">Descripción</label>
+                        <textarea id="empDescripcion" rows="3"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Guardar Empresa</button>
+                        <button type="button" class="btn btn-secondary" onclick="cerrarModalEmpresa()">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Crear Profesor -->
+    <div id="modalProfesor" class="modal">
+        <div class="modal-content glass-card">
+            <div class="modal-header">
+                <h2>➕ Nuevo Profesor Supervisor</h2>
+                <button class="modal-close" onclick="cerrarModalProfesor()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="formProfesor" class="form">
+                    <div class="form-group">
+                        <label for="profNombreCompleto">Nombre Completo *</label>
+                        <input type="text" id="profNombreCompleto" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="profEspecialidad">Especialidad</label>
+                        <input type="text" id="profEspecialidad">
+                    </div>
+                    <div class="form-group">
+                        <label for="profEmail">Email *</label>
+                        <input type="email" id="profEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="profTelefono">Teléfono</label>
+                        <input type="text" id="profTelefono" pattern="^\+?[0-9]{8,15}$">
+                    </div>
+                    <div class="form-group">
+                        <label for="profDepartamento">Departamento</label>
+                        <input type="text" id="profDepartamento">
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Guardar Profesor</button>
+                        <button type="button" class="btn btn-secondary" onclick="cerrarModalProfesor()">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Crear Jefe Directo -->
+    <div id="modalJefeDirecto" class="modal">
+        <div class="modal-content glass-card">
+            <div class="modal-header">
+                <h2>➕ Nuevo Jefe Directo</h2>
+                <button class="modal-close" onclick="cerrarModalJefeDirecto()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="formJefeDirecto" class="form">
+                    <div class="form-group">
+                        <label for="jefeEmpresaId">Empresa *</label>
+                        <select id="jefeEmpresaId" required>
+                            <option value="">Seleccione una empresa</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="jefeNombreCompleto">Nombre Completo *</label>
+                        <input type="text" id="jefeNombreCompleto" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="jefeCargo">Cargo *</label>
+                        <input type="text" id="jefeCargo" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="jefeEmail">Email *</label>
+                        <input type="email" id="jefeEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="jefeTelefono">Teléfono *</label>
+                        <input type="text" id="jefeTelefono" pattern="^\+?[0-9]{8,15}$" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Guardar Jefe Directo</button>
+                        <button type="button" class="btn btn-secondary" onclick="cerrarModalJefeDirecto()">Cancelar</button>
+                    </div>
                 </form>
             </div>
         </div>
