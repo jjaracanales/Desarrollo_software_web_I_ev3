@@ -53,7 +53,11 @@ public class EstudianteController {
         // Crear usuario asociado si no existe
         if (estudiante.getUsuario() == null || estudiante.getUsuario().getId() == null) {
             Usuario usuario = new Usuario();
-            usuario.setUsername(estudiante.getEmail().split("@")[0]); // Username basado en email
+            String derivedUsername = estudiante.getEmail().split("@")[0];
+            if (derivedUsername.length() < 3) {
+                derivedUsername = derivedUsername + "user";
+            }
+            usuario.setUsername(derivedUsername); // Username basado en email
             usuario.setPassword(passwordEncoder.encode("password123")); // Contraseña por defecto
             usuario.setRol("ESTUDIANTE");
             usuario.setEmail(estudiante.getEmail());
@@ -61,8 +65,29 @@ public class EstudianteController {
             usuario = usuarioRepository.save(usuario);
             estudiante.setUsuario(usuario);
         }
-        
+
         Estudiante nuevoEstudiante = estudianteRepository.save(estudiante);
         return new ResponseEntity<>(nuevoEstudiante, HttpStatus.CREATED);
+    }
+
+    /**
+     * Actualizar estudiante existente
+     */
+    @PutMapping("/{id}")
+    public ResponseEntity<Estudiante> actualizarEstudiante(@PathVariable Long id,
+            @Valid @RequestBody Estudiante estudiante) {
+        return estudianteRepository.findById(id)
+                .map(estudianteExistente -> {
+                    estudianteExistente.setNombreCompleto(estudiante.getNombreCompleto());
+                    estudianteExistente.setRut(estudiante.getRut());
+                    estudianteExistente.setCarrera(estudiante.getCarrera());
+                    estudianteExistente.setEmail(estudiante.getEmail());
+                    estudianteExistente.setTelefono(estudiante.getTelefono());
+                    estudianteExistente.setDireccion(estudiante.getDireccion());
+
+                    Estudiante actualizado = estudianteRepository.save(estudianteExistente);
+                    return ResponseEntity.ok(actualizado);
+                })
+                .orElse(ResponseEntity.notFound().build());
     }
 }

@@ -53,7 +53,11 @@ public class ProfesorSupervisorController {
         // Crear usuario asociado si no existe
         if (profesor.getUsuario() == null || profesor.getUsuario().getId() == null) {
             Usuario usuario = new Usuario();
-            usuario.setUsername(profesor.getEmail().split("@")[0]); // Username basado en email
+            String derivedUsername = profesor.getEmail().split("@")[0];
+            if (derivedUsername.length() < 3) {
+                derivedUsername = derivedUsername + "user";
+            }
+            usuario.setUsername(derivedUsername); // Username basado en email
             usuario.setPassword(passwordEncoder.encode("password123")); // Contraseña por defecto
             usuario.setRol("PROFESOR");
             usuario.setEmail(profesor.getEmail());
@@ -61,8 +65,28 @@ public class ProfesorSupervisorController {
             usuario = usuarioRepository.save(usuario);
             profesor.setUsuario(usuario);
         }
-        
+
         ProfesorSupervisor nuevoProfesor = profesorRepository.save(profesor);
         return new ResponseEntity<>(nuevoProfesor, HttpStatus.CREATED);
+    }
+
+    /**
+     * Actualizar profesor supervisor existente
+     */
+    @PutMapping("/{id}")
+    public ResponseEntity<ProfesorSupervisor> actualizarProfesor(@PathVariable Long id,
+            @Valid @RequestBody ProfesorSupervisor profesor) {
+        return profesorRepository.findById(id)
+                .map(profesorExistente -> {
+                    profesorExistente.setNombreCompleto(profesor.getNombreCompleto());
+                    profesorExistente.setEspecialidad(profesor.getEspecialidad());
+                    profesorExistente.setEmail(profesor.getEmail());
+                    profesorExistente.setTelefono(profesor.getTelefono());
+                    profesorExistente.setDepartamento(profesor.getDepartamento());
+
+                    ProfesorSupervisor actualizado = profesorRepository.save(profesorExistente);
+                    return ResponseEntity.ok(actualizado);
+                })
+                .orElse(ResponseEntity.notFound().build());
     }
 }

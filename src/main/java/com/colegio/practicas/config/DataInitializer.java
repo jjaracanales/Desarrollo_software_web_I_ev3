@@ -161,9 +161,10 @@ public class DataInitializer implements CommandLineRunner {
 
         // Crear prácticas
         Practica practica1 = new Practica();
-        practica1.setFechaInicio(LocalDate.of(2024, 1, 15));
-        practica1.setFechaTermino(LocalDate.of(2024, 3, 15));
-        practica1.setDescripcionActividades("Desarrollo de aplicaciones web utilizando tecnologías modernas como React y Node.js. Participación en reuniones de equipo y colaboración en proyectos de clientes. Aprendizaje de metodologías ágiles y buenas prácticas de programación.");
+        practica1.setFechaInicio(LocalDate.of(2025, 1, 15));
+        practica1.setFechaTermino(LocalDate.of(2025, 3, 15));
+        practica1.setDescripcionActividades(
+                "Desarrollo de aplicaciones web utilizando tecnologías modernas como React y Node.js. Participación en reuniones de equipo y colaboración en proyectos de clientes. Aprendizaje de metodologías ágiles y buenas prácticas de programación.");
         practica1.setEstado("FINALIZADA");
         practica1.setObservaciones("Excelente desempeño durante la práctica");
         practica1.setEstudiante(estudiante1);
@@ -172,9 +173,10 @@ public class DataInitializer implements CommandLineRunner {
         practicaRepository.save(practica1);
 
         Practica practica2 = new Practica();
-        practica2.setFechaInicio(LocalDate.of(2024, 2, 1));
-        practica2.setFechaTermino(LocalDate.of(2024, 4, 30));
-        practica2.setDescripcionActividades("Apoyo en la gestión administrativa de la empresa, incluyendo manejo de documentación, atención a clientes y coordinación de reuniones. Uso de sistemas de gestión empresarial y herramientas de office avanzadas.");
+        practica2.setFechaInicio(LocalDate.of(2025, 2, 1));
+        practica2.setFechaTermino(LocalDate.of(2025, 4, 30));
+        practica2.setDescripcionActividades(
+                "Apoyo en la gestión administrativa de la empresa, incluyendo manejo de documentación, atención a clientes y coordinación de reuniones. Uso de sistemas de gestión empresarial y herramientas de office avanzadas.");
         practica2.setEstado("EN_CURSO");
         practica2.setObservaciones("Estudiante muestra gran compromiso");
         practica2.setEstudiante(estudiante2);
@@ -183,9 +185,10 @@ public class DataInitializer implements CommandLineRunner {
         practicaRepository.save(practica2);
 
         Practica practica3 = new Practica();
-        practica3.setFechaInicio(LocalDate.of(2024, 3, 1));
-        practica3.setFechaTermino(LocalDate.of(2024, 5, 31));
-        practica3.setDescripcionActividades("Participación en proyectos de consultoría digital, análisis de procesos empresariales y propuesta de soluciones tecnológicas. Trabajo en equipo con consultores senior y aprendizaje de herramientas de análisis de datos.");
+        practica3.setFechaInicio(LocalDate.of(2025, 3, 1));
+        practica3.setFechaTermino(LocalDate.of(2025, 5, 31));
+        practica3.setDescripcionActividades(
+                "Participación en proyectos de consultoría digital, análisis de procesos empresariales y propuesta de soluciones tecnológicas. Trabajo en equipo con consultores senior y aprendizaje de herramientas de análisis de datos.");
         practica3.setEstado("PENDIENTE");
         practica3.setObservaciones("Inicio programado para marzo");
         practica3.setEstudiante(estudiante1);
@@ -194,4 +197,3 @@ public class DataInitializer implements CommandLineRunner {
         practicaRepository.save(practica3);
     }
 }
-

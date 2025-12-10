@@ -48,7 +48,6 @@ public class JefeDirecto {
     // Relación con Empresa
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "empresa_id", nullable = false)
-    @JsonIgnore
     private Empresa empresa;
 
     // Relación con Prácticas

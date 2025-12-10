@@ -48,4 +48,24 @@ public class EmpresaController {
         Empresa nuevaEmpresa = empresaRepository.save(empresa);
         return new ResponseEntity<>(nuevaEmpresa, HttpStatus.CREATED);
     }
+
+    /**
+     * Actualizar empresa existente
+     */
+    @PutMapping("/{id}")
+    public ResponseEntity<Empresa> actualizarEmpresa(@PathVariable Long id, @Valid @RequestBody Empresa empresa) {
+        return empresaRepository.findById(id)
+                .map(empresaExistente -> {
+                    empresaExistente.setNombre(empresa.getNombre());
+                    empresaExistente.setDireccion(empresa.getDireccion());
+                    empresaExistente.setTelefono(empresa.getTelefono());
+                    empresaExistente.setEmail(empresa.getEmail());
+                    empresaExistente.setRubro(empresa.getRubro());
+                    empresaExistente.setDescripcion(empresa.getDescripcion());
+
+                    Empresa actualizada = empresaRepository.save(empresaExistente);
+                    return ResponseEntity.ok(actualizada);
+                })
+                .orElse(ResponseEntity.notFound().build());
+    }
 }

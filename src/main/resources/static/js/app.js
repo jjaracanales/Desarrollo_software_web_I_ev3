@@ -213,7 +213,10 @@ function showPracticaDetail(id) {
     content.innerHTML = `
         <div class="detail-grid">
             <div class="detail-section">
-                <h3>📚 Información del Estudiante</h3>
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <h3>📚 Información del Estudiante</h3>
+                    ${state.currentUser.rol === 'PROFESOR' ? `<button class="btn btn-secondary btn-sm" onclick="abrirEditarEstudiante(${practica.estudianteId})" title="Editar estudiante">✏️</button>` : ''}
+                </div>
                 <div class="detail-item">
                     <label>Nombre Completo</label>
                     <p>${practica.estudianteNombre}</p>
@@ -229,7 +232,10 @@ function showPracticaDetail(id) {
             </div>
             
             <div class="detail-section">
-                <h3>🏢 Información de la Empresa</h3>
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <h3>🏢 Información de la Empresa</h3>
+                    ${state.currentUser.rol === 'PROFESOR' ? `<button class="btn btn-secondary btn-sm" onclick="abrirEditarEmpresa(${practica.empresaId})" title="Editar empresa">✏️</button>` : ''}
+                </div>
                 <div class="detail-item">
                     <label>Empresa</label>
                     <p>${practica.empresaNombre}</p>
@@ -245,7 +251,10 @@ function showPracticaDetail(id) {
             </div>
             
             <div class="detail-section">
-                <h3>👔 Jefe Directo</h3>
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <h3>👔 Jefe Directo</h3>
+                    ${state.currentUser.rol === 'PROFESOR' ? `<button class="btn btn-secondary btn-sm" onclick="abrirEditarJefeDirecto(${practica.jefeDirectoId})" title="Editar jefe directo">✏️</button>` : ''}
+                </div>
                 <div class="detail-item">
                     <label>Nombre</label>
                     <p>${practica.jefeDirectoNombre}</p>
@@ -265,7 +274,10 @@ function showPracticaDetail(id) {
             </div>
             
             <div class="detail-section">
-                <h3>👨‍🏫 Profesor Supervisor</h3>
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <h3>👨‍🏫 Profesor Supervisor</h3>
+                    ${state.currentUser.rol === 'PROFESOR' ? `<button class="btn btn-secondary btn-sm" onclick="abrirEditarProfesor(${practica.profesorSupervisorId})" title="Editar profesor">✏️</button>` : ''}
+                </div>
                 <div class="detail-item">
                     <label>Nombre</label>
                     <p>${practica.profesorNombre}</p>
@@ -362,7 +374,7 @@ function abrirEditarPractica(id) {
 
 async function handleEditEmpresaChange(empresaId, jefeDirectoId = null) {
     const jefeSelect = document.getElementById('editJefeDirectoId');
-    
+
     if (!empresaId) {
         jefeSelect.disabled = true;
         jefeSelect.innerHTML = '<option value="">Primero seleccione una empresa</option>';
@@ -374,7 +386,7 @@ async function handleEditEmpresaChange(empresaId, jefeDirectoId = null) {
         jefeSelect.disabled = false;
         jefeSelect.innerHTML = '<option value="">Seleccione un jefe directo</option>' +
             jefes.map(j => `<option value="${j.id}">${j.nombreCompleto} - ${j.cargo}</option>`).join('');
-        
+
         if (jefeDirectoId) {
             jefeSelect.value = jefeDirectoId;
         }
@@ -610,19 +622,19 @@ function switchTab(tabName) {
 function updateAddButtonsVisibility() {
     const isProfesor = state.currentUser && state.currentUser.rol === 'PROFESOR';
     const buttons = document.querySelectorAll('button[onclick*="Modal"]');
-    
+
     buttons.forEach(btn => {
         if (btn.onclick && btn.onclick.toString().includes('Modal')) {
             btn.style.display = isProfesor ? 'block' : 'none';
         }
     });
-    
+
     // También ocultar botones específicos
     const btnAgregarEstudiante = document.querySelector('button[onclick="abrirModalEstudiante()"]');
     const btnAgregarProfesor = document.querySelector('button[onclick="abrirModalProfesor()"]');
     const btnAgregarEmpresa = document.querySelector('button[onclick="abrirModalEmpresa()"]');
     const btnAgregarJefe = document.getElementById('btnAgregarJefe');
-    
+
     if (btnAgregarEstudiante) btnAgregarEstudiante.style.display = isProfesor ? 'block' : 'none';
     if (btnAgregarProfesor) btnAgregarProfesor.style.display = isProfesor ? 'block' : 'none';
     if (btnAgregarEmpresa) btnAgregarEmpresa.style.display = isProfesor ? 'block' : 'none';
@@ -667,6 +679,29 @@ async function loadPracticas() {
 // Initialization
 // ========================================
 document.addEventListener('DOMContentLoaded', () => {
+    // Theme Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const htmlElement = document.documentElement;
+
+    // Load saved theme or default to dark
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    htmlElement.setAttribute('data-theme', savedTheme);
+    updateThemeIcon(savedTheme);
+
+    function updateThemeIcon(theme) {
+        themeIcon.textContent = theme === 'light' ? '🌙' : '☀️';
+    }
+
+    themeToggle.addEventListener('click', () => {
+        const currentTheme = htmlElement.getAttribute('data-theme');
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+        htmlElement.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+        updateThemeIcon(newTheme);
+    });
+
     // Login form
     document.getElementById('loginForm').addEventListener('submit', handleLogin);
 
@@ -835,14 +870,14 @@ async function handleCrearEstudiante(e) {
     try {
         const nuevoEstudiante = await crearEstudiante(data);
         showToast('Estudiante creado exitosamente', 'success');
-        
+
         // Recargar estudiantes y actualizar select
         state.estudiantes = await fetchEstudiantes();
         populateSelects();
-        
+
         // Seleccionar el nuevo estudiante
         document.getElementById('estudianteId').value = nuevoEstudiante.id;
-        
+
         cerrarModalEstudiante();
     } catch (error) {
         showToast(error.message, 'error');
@@ -876,17 +911,17 @@ async function handleCrearEmpresa(e) {
     try {
         const nuevaEmpresa = await crearEmpresa(data);
         showToast('Empresa creada exitosamente', 'success');
-        
+
         // Recargar empresas y actualizar select
         state.empresas = await fetchEmpresas();
         populateSelects();
-        
+
         // Seleccionar la nueva empresa
         document.getElementById('empresaSelect').value = nuevaEmpresa.id;
-        
+
         // Cargar jefes directos de la nueva empresa
         await handleEmpresaChange({ target: { value: nuevaEmpresa.id } });
-        
+
         cerrarModalEmpresa();
     } catch (error) {
         showToast(error.message, 'error');
@@ -919,14 +954,14 @@ async function handleCrearProfesor(e) {
     try {
         const nuevoProfesor = await crearProfesor(data);
         showToast('Profesor creado exitosamente', 'success');
-        
+
         // Recargar profesores y actualizar select
         state.profesores = await fetchProfesores();
         populateSelects();
-        
+
         // Seleccionar el nuevo profesor
         document.getElementById('profesorSupervisorId').value = nuevoProfesor.id;
-        
+
         cerrarModalProfesor();
     } catch (error) {
         showToast(error.message, 'error');
@@ -948,7 +983,7 @@ function abrirModalJefeDirecto() {
     jefeEmpresaSelect.innerHTML = '<option value="">Seleccione una empresa</option>' +
         state.empresas.map(e => `<option value="${e.id}">${e.nombre}</option>`).join('');
     jefeEmpresaSelect.value = empresaId;
-    
+
     document.getElementById('modalJefeDirecto').classList.add('active');
 }
 
@@ -972,16 +1007,16 @@ async function handleCrearJefeDirecto(e) {
     try {
         const nuevoJefe = await crearJefeDirecto(data);
         showToast('Jefe directo creado exitosamente', 'success');
-        
+
         // Recargar jefes directos de la empresa
         const jefes = await fetchJefesDirectos(empresaId);
         const jefeSelect = document.getElementById('jefeDirectoId');
         jefeSelect.innerHTML = '<option value="">Seleccione un jefe directo</option>' +
             jefes.map(j => `<option value="${j.id}">${j.nombreCompleto} - ${j.cargo}</option>`).join('');
-        
+
         // Seleccionar el nuevo jefe directo
         jefeSelect.value = nuevoJefe.id;
-        
+
         cerrarModalJefeDirecto();
     } catch (error) {
         showToast(error.message, 'error');
@@ -1002,3 +1037,326 @@ window.abrirModalProfesor = abrirModalProfesor;
 window.cerrarModalProfesor = cerrarModalProfesor;
 window.abrirModalJefeDirecto = abrirModalJefeDirecto;
 window.cerrarModalJefeDirecto = cerrarModalJefeDirecto;
+
+// ========================================
+// API Calls - Actualizar Entidades
+// ========================================
+async function actualizarEstudiante(id, data) {
+    const response = await fetch(`${API_BASE}/estudiantes/${id}`, {
+        method: 'PUT',
+        headers: getAuthHeaders(),
+        body: JSON.stringify(data)
+    });
+
+    if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.message || 'Error al actualizar estudiante');
+    }
+
+    return await response.json();
+}
+
+async function actualizarEmpresa(id, data) {
+    const response = await fetch(`${API_BASE}/empresas/${id}`, {
+        method: 'PUT',
+        headers: getAuthHeaders(),
+        body: JSON.stringify(data)
+    });
+
+    if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.message || 'Error al actualizar empresa');
+    }
+
+    return await response.json();
+}
+
+async function actualizarJefeDirecto(id, data) {
+    const response = await fetch(`${API_BASE}/jefes-directos/${id}`, {
+        method: 'PUT',
+        headers: getAuthHeaders(),
+        body: JSON.stringify(data)
+    });
+
+    if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.message || 'Error al actualizar jefe directo');
+    }
+
+    return await response.json();
+}
+
+async function actualizarProfesor(id, data) {
+    const response = await fetch(`${API_BASE}/profesores/${id}`, {
+        method: 'PUT',
+        headers: getAuthHeaders(),
+        body: JSON.stringify(data)
+    });
+
+    if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.message || 'Error al actualizar profesor');
+    }
+
+    return await response.json();
+}
+
+// ========================================
+// Modal Functions - Editar Estudiante
+// ========================================
+async function abrirEditarEstudiante(id) {
+    try {
+        const response = await fetch(`${API_BASE}/estudiantes/${id}`, {
+            headers: getAuthHeaders()
+        });
+
+        if (!response.ok) throw new Error('Error al cargar estudiante');
+
+        const estudiante = await response.json();
+
+        document.getElementById('editEstId').value = estudiante.id;
+        document.getElementById('editEstNombreCompleto').value = estudiante.nombreCompleto;
+        document.getElementById('editEstRut').value = estudiante.rut;
+        document.getElementById('editEstCarrera').value = estudiante.carrera;
+        document.getElementById('editEstEmail').value = estudiante.email;
+        document.getElementById('editEstTelefono').value = estudiante.telefono || '';
+        document.getElementById('editEstDireccion').value = estudiante.direccion || '';
+
+        document.getElementById('modalEditarEstudiante').classList.add('active');
+    } catch (error) {
+        showToast(error.message, 'error');
+    }
+}
+
+function cerrarModalEditarEstudiante() {
+    document.getElementById('modalEditarEstudiante').classList.remove('active');
+    document.getElementById('formEditarEstudiante').reset();
+}
+
+async function handleEditarEstudiante(e) {
+    e.preventDefault();
+
+    const id = parseInt(document.getElementById('editEstId').value);
+    const data = {
+        nombreCompleto: document.getElementById('editEstNombreCompleto').value,
+        rut: document.getElementById('editEstRut').value,
+        carrera: document.getElementById('editEstCarrera').value,
+        email: document.getElementById('editEstEmail').value,
+        telefono: document.getElementById('editEstTelefono').value || null,
+        direccion: document.getElementById('editEstDireccion').value || null
+    };
+
+    try {
+        await actualizarEstudiante(id, data);
+        showToast('Estudiante actualizado exitosamente', 'success');
+        cerrarModalEditarEstudiante();
+
+        // Recargar datos
+        await loadPracticas();
+        state.estudiantes = await fetchEstudiantes();
+    } catch (error) {
+        showToast(error.message, 'error');
+    }
+}
+
+// ========================================
+// Modal Functions - Editar Empresa
+// ========================================
+async function abrirEditarEmpresa(id) {
+    try {
+        const response = await fetch(`${API_BASE}/empresas/${id}`, {
+            headers: getAuthHeaders()
+        });
+
+        if (!response.ok) throw new Error('Error al cargar empresa');
+
+        const empresa = await response.json();
+
+        document.getElementById('editEmpId').value = empresa.id;
+        document.getElementById('editEmpNombre').value = empresa.nombre;
+        document.getElementById('editEmpDireccion').value = empresa.direccion;
+        document.getElementById('editEmpTelefono').value = empresa.telefono;
+        document.getElementById('editEmpEmail').value = empresa.email || '';
+        document.getElementById('editEmpRubro').value = empresa.rubro || '';
+        document.getElementById('editEmpDescripcion').value = empresa.descripcion || '';
+
+        document.getElementById('modalEditarEmpresa').classList.add('active');
+    } catch (error) {
+        showToast(error.message, 'error');
+    }
+}
+
+function cerrarModalEditarEmpresa() {
+    document.getElementById('modalEditarEmpresa').classList.remove('active');
+    document.getElementById('formEditarEmpresa').reset();
+}
+
+async function handleEditarEmpresa(e) {
+    e.preventDefault();
+
+    const id = parseInt(document.getElementById('editEmpId').value);
+    const data = {
+        nombre: document.getElementById('editEmpNombre').value,
+        direccion: document.getElementById('editEmpDireccion').value,
+        telefono: document.getElementById('editEmpTelefono').value,
+        email: document.getElementById('editEmpEmail').value || null,
+        rubro: document.getElementById('editEmpRubro').value || null,
+        descripcion: document.getElementById('editEmpDescripcion').value || null
+    };
+
+    try {
+        await actualizarEmpresa(id, data);
+        showToast('Empresa actualizada exitosamente', 'success');
+        cerrarModalEditarEmpresa();
+
+        // Recargar datos
+        await loadPracticas();
+        state.empresas = await fetchEmpresas();
+    } catch (error) {
+        showToast(error.message, 'error');
+    }
+}
+
+// ========================================
+// Modal Functions - Editar Jefe Directo
+// ========================================
+async function abrirEditarJefeDirecto(id) {
+    try {
+        const response = await fetch(`${API_BASE}/jefes-directos/${id}`, {
+            headers: getAuthHeaders()
+        });
+
+        if (!response.ok) throw new Error('Error al cargar jefe directo');
+
+        const jefe = await response.json();
+
+        document.getElementById('editJefeId').value = jefe.id;
+        document.getElementById('editJefeNombreCompleto').value = jefe.nombreCompleto;
+        document.getElementById('editJefeCargo').value = jefe.cargo;
+        document.getElementById('editJefeEmail').value = jefe.email;
+        document.getElementById('editJefeTelefono').value = jefe.telefono;
+
+        document.getElementById('modalEditarJefeDirecto').classList.add('active');
+    } catch (error) {
+        showToast(error.message, 'error');
+    }
+}
+
+function cerrarModalEditarJefeDirecto() {
+    document.getElementById('modalEditarJefeDirecto').classList.remove('active');
+    document.getElementById('formEditarJefeDirecto').reset();
+}
+
+async function handleEditarJefeDirecto(e) {
+    e.preventDefault();
+
+    const id = parseInt(document.getElementById('editJefeId').value);
+    const data = {
+        nombreCompleto: document.getElementById('editJefeNombreCompleto').value,
+        cargo: document.getElementById('editJefeCargo').value,
+        email: document.getElementById('editJefeEmail').value,
+        telefono: document.getElementById('editJefeTelefono').value
+    };
+
+    try {
+        await actualizarJefeDirecto(id, data);
+        showToast('Jefe directo actualizado exitosamente', 'success');
+        cerrarModalEditarJefeDirecto();
+
+        // Recargar datos
+        await loadPracticas();
+    } catch (error) {
+        showToast(error.message, 'error');
+    }
+}
+
+// ========================================
+// Modal Functions - Editar Profesor
+// ========================================
+async function abrirEditarProfesor(id) {
+    try {
+        const response = await fetch(`${API_BASE}/profesores/${id}`, {
+            headers: getAuthHeaders()
+        });
+
+        if (!response.ok) throw new Error('Error al cargar profesor');
+
+        const profesor = await response.json();
+
+        document.getElementById('editProfId').value = profesor.id;
+        document.getElementById('editProfNombreCompleto').value = profesor.nombreCompleto;
+        document.getElementById('editProfEspecialidad').value = profesor.especialidad || '';
+        document.getElementById('editProfEmail').value = profesor.email;
+        document.getElementById('editProfTelefono').value = profesor.telefono || '';
+        document.getElementById('editProfDepartamento').value = profesor.departamento || '';
+
+        document.getElementById('modalEditarProfesor').classList.add('active');
+    } catch (error) {
+        showToast(error.message, 'error');
+    }
+}
+
+function cerrarModalEditarProfesor() {
+    document.getElementById('modalEditarProfesor').classList.remove('active');
+    document.getElementById('formEditarProfesor').reset();
+}
+
+async function handleEditarProfesor(e) {
+    e.preventDefault();
+
+    const id = parseInt(document.getElementById('editProfId').value);
+    const data = {
+        nombreCompleto: document.getElementById('editProfNombreCompleto').value,
+        especialidad: document.getElementById('editProfEspecialidad').value || null,
+        email: document.getElementById('editProfEmail').value,
+        telefono: document.getElementById('editProfTelefono').value || null,
+        departamento: document.getElementById('editProfDepartamento').value || null
+    };
+
+    try {
+        await actualizarProfesor(id, data);
+        showToast('Profesor actualizado exitosamente', 'success');
+        cerrarModalEditarProfesor();
+
+        // Recargar datos
+        await loadPracticas();
+        state.profesores = await fetchProfesores();
+    } catch (error) {
+        showToast(error.message, 'error');
+    }
+}
+
+// Make edit functions available globally
+window.abrirEditarEstudiante = abrirEditarEstudiante;
+window.cerrarModalEditarEstudiante = cerrarModalEditarEstudiante;
+window.abrirEditarEmpresa = abrirEditarEmpresa;
+window.cerrarModalEditarEmpresa = cerrarModalEditarEmpresa;
+window.abrirEditarJefeDirecto = abrirEditarJefeDirecto;
+window.cerrarModalEditarJefeDirecto = cerrarModalEditarJefeDirecto;
+window.abrirEditarProfesor = abrirEditarProfesor;
+window.cerrarModalEditarProfesor = cerrarModalEditarProfesor;
+
+// Add event listeners for edit forms
+document.addEventListener('DOMContentLoaded', () => {
+    // Existing listeners...
+
+    // Edit form listeners
+    document.getElementById('formEditarEstudiante').addEventListener('submit', handleEditarEstudiante);
+    document.getElementById('formEditarEmpresa').addEventListener('submit', handleEditarEmpresa);
+    document.getElementById('formEditarJefeDirecto').addEventListener('submit', handleEditarJefeDirecto);
+    document.getElementById('formEditarProfesor').addEventListener('submit', handleEditarProfesor);
+
+    // Close modals on background click
+    document.getElementById('modalEditarEstudiante').addEventListener('click', (e) => {
+        if (e.target.id === 'modalEditarEstudiante') cerrarModalEditarEstudiante();
+    });
+    document.getElementById('modalEditarEmpresa').addEventListener('click', (e) => {
+        if (e.target.id === 'modalEditarEmpresa') cerrarModalEditarEmpresa();
+    });
+    document.getElementById('modalEditarJefeDirecto').addEventListener('click', (e) => {
+        if (e.target.id === 'modalEditarJefeDirecto') cerrarModalEditarJefeDirecto();
+    });
+    document.getElementById('modalEditarProfesor').addEventListener('click', (e) => {
+        if (e.target.id === 'modalEditarProfesor') cerrarModalEditarProfesor();
+    });
+});

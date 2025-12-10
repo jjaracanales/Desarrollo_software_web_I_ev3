@@ -61,12 +61,38 @@ public class JefeDirectoController {
         if (jefeDirecto.getEmpresa() == null || jefeDirecto.getEmpresa().getId() == null) {
             return ResponseEntity.badRequest().build();
         }
-        
+
         Empresa empresa = empresaRepository.findById(jefeDirecto.getEmpresa().getId())
                 .orElseThrow(() -> new RuntimeException("Empresa no encontrada"));
-        
+
         jefeDirecto.setEmpresa(empresa);
         JefeDirecto nuevoJefe = jefeDirectoRepository.save(jefeDirecto);
         return new ResponseEntity<>(nuevoJefe, HttpStatus.CREATED);
+    }
+
+    /**
+     * Actualizar jefe directo existente
+     */
+    @PutMapping("/{id}")
+    public ResponseEntity<JefeDirecto> actualizarJefeDirecto(@PathVariable Long id,
+            @Valid @RequestBody JefeDirecto jefeDirecto) {
+        return jefeDirectoRepository.findById(id)
+                .map(jefeExistente -> {
+                    jefeExistente.setNombreCompleto(jefeDirecto.getNombreCompleto());
+                    jefeExistente.setCargo(jefeDirecto.getCargo());
+                    jefeExistente.setEmail(jefeDirecto.getEmail());
+                    jefeExistente.setTelefono(jefeDirecto.getTelefono());
+
+                    // Actualizar empresa si se proporciona
+                    if (jefeDirecto.getEmpresa() != null && jefeDirecto.getEmpresa().getId() != null) {
+                        Empresa empresa = empresaRepository.findById(jefeDirecto.getEmpresa().getId())
+                                .orElseThrow(() -> new RuntimeException("Empresa no encontrada"));
+                        jefeExistente.setEmpresa(empresa);
+                    }
+
+                    JefeDirecto actualizado = jefeDirectoRepository.save(jefeExistente);
+                    return ResponseEntity.ok(actualizado);
+                })
+                .orElse(ResponseEntity.notFound().build());
     }
 }

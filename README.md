@@ -1,317 +1,612 @@
-# Sistema de Gestión de Prácticas Profesionales
+# 📚 Sistema de Gestión de Prácticas Profesionales
 
-Sistema web completo para gestionar el registro y seguimiento de prácticas profesionales de estudiantes egresados de enseñanza media técnico profesional.
+> Sistema web desarrollado con Spring Boot para la gestión integral de prácticas profesionales de estudiantes de educación técnica.
 
-## 🚀 Características Principales
+[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.2.0-brightgreen.svg)](https://spring.io/projects/spring-boot)
+[![Java](https://img.shields.io/badge/Java-17-orange.svg)](https://www.oracle.com/java/)
+[![H2 Database](https://img.shields.io/badge/H2-Database-blue.svg)](https://www.h2database.com/)
+[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-### Backend (Spring Boot)
-- ✅ Arquitectura en capas (Controller → Service → Repository → Entity)
-- ✅ 6 entidades JPA con relaciones y validaciones completas
-- ✅ Autenticación JWT con Spring Security
-- ✅ Control de acceso basado en roles (ESTUDIANTE/PROFESOR)
-- ✅ Operaciones CRUD con transacciones
-- ✅ Manejo global de excepciones
-- ✅ Auditoría automática de entidades (fechas de creación/modificación)
-- ✅ Base de datos H2 (configurable a PostgreSQL/MySQL)
-- ✅ Inicialización automática de datos de prueba
+---
 
-### Frontend (Web Moderno)
-- ✅ Diseño profesional con glassmorphism y gradientes
-- ✅ Interfaz completamente funcional y responsive
-- ✅ Comunicación con backend vía API REST
-- ✅ Control de permisos en UI según rol
-- ✅ Animaciones suaves y micro-interacciones
-- ✅ Toast notifications para feedback
-- ✅ Validación de formularios en tiempo real
+## 📋 Tabla de Contenidos
 
-## 📋 Requisitos
+- [Descripción del Proyecto](#-descripción-del-proyecto)
+- [Características Principales](#-características-principales)
+- [Tecnologías Utilizadas](#-tecnologías-utilizadas)
+- [Arquitectura del Sistema](#-arquitectura-del-sistema)
+- [Modelo de Datos](#-modelo-de-datos)
+- [Instalación y Configuración](#-instalación-y-configuración)
+- [Uso del Sistema](#-uso-del-sistema)
+- [API REST](#-api-rest)
+- [Seguridad](#-seguridad)
+- [Base de Datos H2](#-base-de-datos-h2)
+- [Capturas de Pantalla](#-capturas-de-pantalla)
+- [Documentación Adicional](#-documentación-adicional)
 
-- **Java 17** o superior (probado con Java 21)
-- **Maven 3.6+** (incluido Maven Wrapper)
-- Navegador web moderno (Chrome, Firefox, Edge)
+---
 
-## 🛠️ Instalación y Ejecución
+## 🎯 Descripción del Proyecto
 
-### Opción 1: Script Automático (RECOMENDADO - Windows)
+El **Sistema de Gestión de Prácticas Profesionales** es una aplicación web full-stack diseñada para facilitar la administración, seguimiento y evaluación de prácticas profesionales realizadas por estudiantes de educación técnica en empresas colaboradoras.
 
-1. **Doble clic en**: `iniciar-app.bat`
-2. Espera a que descargue dependencias (5-10 minutos la primera vez)
-3. Cuando veas `Started PracticasApplication`, la app está lista
-4. Abre tu navegador en: http://localhost:8080
+### Problemática que Resuelve
 
-### Opción 2: Maven Wrapper (Sin instalar Maven)
+- **Gestión manual ineficiente** de prácticas profesionales
+- **Falta de trazabilidad** en el proceso de supervisión
+- **Comunicación fragmentada** entre estudiantes, profesores y empresas
+- **Dificultad para generar reportes** y estadísticas
 
-```bash
-# Windows
-.\mvnw.cmd spring-boot:run
+### Solución Propuesta
 
-# Linux/Mac
-./mvnw spring-boot:run
-```
+Sistema centralizado que permite:
+- Registro y seguimiento de prácticas en tiempo real
+- Gestión de perfiles de estudiantes, profesores y empresas
+- Control de acceso basado en roles (RBAC)
+- Interfaz intuitiva con tema claro/oscuro
+- API REST para futuras integraciones
 
-**Nota**: Si tienes problemas con JAVA_HOME, el script `iniciar-app.bat` lo detecta automáticamente.
+---
 
-### Opción 3: Con Maven Instalado
+## ✨ Características Principales
 
-```bash
-# Compilar
-mvn clean install
+### 🔐 Autenticación y Autorización
+- Sistema de login seguro con JWT (JSON Web Tokens)
+- Roles diferenciados: **Estudiante** y **Profesor**
+- Control de acceso basado en permisos
 
-# Ejecutar
-mvn spring-boot:run
-```
+### 👥 Gestión de Usuarios
+- **Estudiantes**: Perfil completo con RUT, carrera, contacto
+- **Profesores**: Supervisión de prácticas, especialidad, departamento
+- **Empresas**: Información corporativa, rubro, descripción
+- **Jefes Directos**: Supervisores en empresas
 
-### Opción 4: Desde IDE
+### 📊 Gestión de Prácticas
+- **CRUD completo** de prácticas profesionales
+- Estados: Pendiente, En Curso, Finalizada, Cancelada
+- Fechas de inicio y término
+- Descripción detallada de actividades
+- Observaciones del profesor supervisor
 
-**IntelliJ IDEA / Eclipse / VS Code**:
-1. Importar proyecto como "Maven Project"
-2. Esperar a que descargue dependencias
-3. Ejecutar `PracticasApplication.java`
+### 🎨 Interfaz de Usuario
+- Diseño moderno con **glassmorphism**
+- **Tema claro/oscuro** con persistencia
+- Responsive design (móvil, tablet, desktop)
+- Animaciones suaves y transiciones
+- Notificaciones toast
 
-## 🌐 Acceso a la Aplicación
+### ✏️ Edición Avanzada
+- Edición de entidades desde el detalle de práctica
+- Modales de edición para cada entidad
+- Validación de formularios en tiempo real
 
-Una vez iniciada la aplicación:
+---
 
-- **URL Principal**: http://localhost:8080
-- **Consola H2**: http://localhost:8080/h2-console
-  - JDBC URL: `jdbc:h2:file:./data/practicas_db`
-  - Username: `sa`
-  - Password: (dejar en blanco)
-
-## 👥 Usuarios de Prueba
-
-Los usuarios se crean automáticamente al iniciar la aplicación por primera vez mediante `DataInitializer`.
-
-| Usuario | Contraseña | Rol | Permisos |
-|---------|------------|-----|----------|
-| `estudiante1` | `password123` | ESTUDIANTE | Crear y ver sus propias prácticas |
-| `profesor1` | `password123` | PROFESOR | Todas las operaciones (CRUD completo) |
-| `estudiante2` | `password123` | ESTUDIANTE | Crear y ver sus propias prácticas |
-
-## 📊 Estructura del Proyecto
-
-```
-ev3web/
-├── src/
-│   ├── main/
-│   │   ├── java/com/colegio/practicas/
-│   │   │   ├── config/              # Configuración (Security, DataInitializer)
-│   │   │   ├── controller/           # Controladores REST
-│   │   │   ├── dto/                  # Data Transfer Objects
-│   │   │   ├── exception/            # Manejo de excepciones
-│   │   │   ├── model/                # Entidades JPA
-│   │   │   ├── repository/           # Repositorios JPA
-│   │   │   ├── security/             # JWT y autenticación
-│   │   │   ├── service/              # Lógica de negocio
-│   │   │   └── PracticasApplication.java
-│   │   └── resources/
-│   │       ├── static/                # Frontend (HTML, CSS, JS)
-│   │       │   ├── css/styles.css
-│   │       │   ├── js/app.js
-│   │       │   └── index.html
-│   │       └── application.properties
-│   └── test/
-├── data/                              # Base de datos H2 (generada automáticamente)
-├── target/                            # Archivos compilados
-├── .mvn/                              # Maven Wrapper
-├── mvnw.cmd                           # Maven Wrapper (Windows)
-├── iniciar-app.bat                    # Script de inicio rápido
-└── pom.xml                            # Configuración Maven
-```
-
-## 📡 API Endpoints
-
-### Autenticación
-- `POST /api/auth/login` - Iniciar sesión
-  ```json
-  {
-    "username": "estudiante1",
-    "password": "password123"
-  }
-  ```
-- `GET /api/auth/me` - Obtener usuario actual (requiere token JWT)
-
-### Prácticas
-- `GET /api/practicas` - Listar prácticas (filtradas por rol)
-- `POST /api/practicas` - Crear práctica
-- `GET /api/practicas/{id}` - Obtener práctica por ID
-- `PUT /api/practicas/{id}` - Actualizar práctica (solo PROFESOR)
-- `DELETE /api/practicas/{id}` - Eliminar práctica (solo PROFESOR)
-
-### Estudiantes
-- `GET /api/estudiantes` - Listar todos los estudiantes
-- `GET /api/estudiantes/{id}` - Obtener estudiante por ID
-
-### Empresas
-- `GET /api/empresas` - Listar todas las empresas
-- `GET /api/empresas/{id}` - Obtener empresa por ID
-
-### Jefes Directos
-- `GET /api/jefes-directos` - Listar todos los jefes directos
-- `GET /api/jefes-directos/empresa/{empresaId}` - Jefes por empresa
-- `GET /api/jefes-directos/{id}` - Obtener jefe por ID
-
-### Profesores
-- `GET /api/profesores` - Listar todos los profesores
-- `GET /api/profesores/{id}` - Obtener profesor por ID
-
-## 🔒 Seguridad
-
-- **Autenticación**: JWT (JSON Web Tokens) con expiración de 24 horas
-- **Contraseñas**: Encriptadas con BCrypt
-- **CORS**: Configurado para desarrollo (permite todas las solicitudes)
-- **Validación**: Validación de datos en backend con Bean Validation
-- **Control de Acceso**: Basado en roles (ESTUDIANTE/PROFESOR)
-
-### Headers Requeridos para API
-
-Después de hacer login, incluye el token en las peticiones:
-
-```
-Authorization: Bearer <token_jwt>
-```
-
-## 📝 Funcionalidades por Rol
-
-### Estudiante
-- ✅ Crear nuevas prácticas para sí mismo
-- ✅ Ver sus propias prácticas
-- ❌ No puede editar prácticas
-- ❌ No puede eliminar prácticas
-- ❌ No puede ver prácticas de otros estudiantes
-
-### Profesor
-- ✅ Crear prácticas para cualquier estudiante
-- ✅ Ver todas las prácticas
-- ✅ Editar cualquier práctica
-- ✅ Eliminar prácticas
-- ✅ Supervisar todas las prácticas
-
-## 🎨 Tecnologías Utilizadas
+## 🛠️ Tecnologías Utilizadas
 
 ### Backend
 - **Spring Boot 3.2.0** - Framework principal
 - **Spring Data JPA** - Persistencia de datos
-- **Spring Security** - Seguridad y autenticación
+- **Spring Security** - Autenticación y autorización
 - **JWT (jjwt 0.12.3)** - Tokens de autenticación
-- **H2 Database** - Base de datos en memoria/archivo
+- **H2 Database** - Base de datos embebida
 - **Lombok** - Reducción de boilerplate
-- **Bean Validation** - Validación de datos
+- **Jakarta Validation** - Validación de datos
+- **Maven** - Gestión de dependencias
 
 ### Frontend
-- **HTML5** - Estructura semántica
-- **CSS3** - Variables CSS, animaciones, glassmorphism
-- **JavaScript ES6+** - Lógica de aplicación
+- **HTML5** - Estructura
+- **CSS3** - Estilos (variables CSS, flexbox, grid)
+- **JavaScript (ES6+)** - Lógica del cliente
 - **Fetch API** - Comunicación con backend
 
-## 🔧 Configuración
+### Herramientas de Desarrollo
+- **Spring Boot DevTools** - Hot reload
+- **H2 Console** - Administración de BD
+- **SLF4J** - Logging
 
-### Cambiar Base de Datos a PostgreSQL
+---
 
-Editar `src/main/resources/application.properties`:
+## 🏗️ Arquitectura del Sistema
 
+### Arquitectura de 3 Capas
+
+```
+┌─────────────────────────────────────────────────────────┐
+│           CAPA DE PRESENTACIÓN (Frontend)               │
+│  ┌──────────────────────────────────────────────────┐   │
+│  │  HTML5 + CSS3 + JavaScript                       │   │
+│  │  • Interfaz Responsiva                           │   │
+│  │  • Tema Light/Dark                               │   │
+│  │  • Validación de Formularios                     │   │
+│  └──────────────────────────────────────────────────┘   │
+└─────────────────────────────────────────────────────────┘
+                          ↓ HTTP/REST ↓
+┌─────────────────────────────────────────────────────────┐
+│         CAPA DE APLICACIÓN (Backend - Spring Boot)      │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐  │
+│  │ Controllers  │  │   Services   │  │   Security   │  │
+│  │ • Auth       │  │ • Business   │  │ • JWT        │  │
+│  │ • Practica   │  │   Logic      │  │ • Spring     │  │
+│  │ • Estudiante │  │ • Validation │  │   Security   │  │
+│  │ • Empresa    │  │ • Transform  │  │ • CORS       │  │
+│  └──────────────┘  └──────────────┘  └──────────────┘  │
+└─────────────────────────────────────────────────────────┘
+                          ↓ JPA/Hibernate ↓
+┌─────────────────────────────────────────────────────────┐
+│              CAPA DE DATOS (Persistencia)                │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐  │
+│  │ Repositories │  │  Entities    │  │  H2 Database │  │
+│  │ • JPA Repos  │  │ • Usuario    │  │ • File-based │  │
+│  │ • Custom     │  │ • Estudiante │  │ • Console    │  │
+│  │   Queries    │  │ • Practica   │  │   Web        │  │
+│  └──────────────┘  └──────────────┘  └──────────────┘  │
+└─────────────────────────────────────────────────────────┘
+```
+
+### Patrón de Diseño
+
+El sistema implementa el patrón **MVC (Model-View-Controller)** adaptado para aplicaciones web modernas:
+
+- **Model**: Entidades JPA (`@Entity`)
+- **View**: Frontend HTML/CSS/JS
+- **Controller**: REST Controllers (`@RestController`)
+- **Service**: Lógica de negocio (`@Service`)
+- **Repository**: Acceso a datos (`@Repository`)
+
+---
+
+## 🗄️ Modelo de Datos
+
+### Diagrama Entidad-Relación
+
+```mermaid
+erDiagram
+    USUARIOS ||--o| ESTUDIANTES : "tiene"
+    USUARIOS ||--o| PROFESORES_SUPERVISORES : "tiene"
+    EMPRESAS ||--o{ JEFES_DIRECTOS : "emplea"
+    ESTUDIANTES ||--o{ PRACTICAS : "realiza"
+    JEFES_DIRECTOS ||--o{ PRACTICAS : "supervisa"
+    PROFESORES_SUPERVISORES ||--o{ PRACTICAS : "supervisa"
+
+    USUARIOS {
+        bigint id PK
+        string username UK
+        string password
+        string rol
+        string email UK
+        boolean activo
+    }
+
+    ESTUDIANTES {
+        bigint id PK
+        string nombre_completo
+        string rut UK
+        string carrera
+        string email UK
+        string telefono
+        string direccion
+        bigint usuario_id FK
+    }
+
+    PROFESORES_SUPERVISORES {
+        bigint id PK
+        string nombre_completo
+        string especialidad
+        string email UK
+        string telefono
+        string departamento
+        bigint usuario_id FK
+    }
+
+    EMPRESAS {
+        bigint id PK
+        string nombre UK
+        string direccion
+        string telefono
+        string email
+        string rubro
+        string descripcion
+    }
+
+    JEFES_DIRECTOS {
+        bigint id PK
+        string nombre_completo
+        string cargo
+        string email
+        string telefono
+        bigint empresa_id FK
+    }
+
+    PRACTICAS {
+        bigint id PK
+        date fecha_inicio
+        date fecha_termino
+        string descripcion_actividades
+        string estado
+        string observaciones
+        bigint estudiante_id FK
+        bigint jefe_directo_id FK
+        bigint profesor_supervisor_id FK
+        timestamp fecha_creacion
+        timestamp fecha_modificacion
+    }
+```
+
+### Descripción de Entidades
+
+#### 👤 Usuario
+Entidad base para autenticación y autorización.
+- **Roles**: ESTUDIANTE, PROFESOR
+- **Relación**: 1:1 con Estudiante o ProfesorSupervisor
+
+#### 🎓 Estudiante
+Perfil de estudiante que realiza prácticas.
+- **Datos**: RUT, carrera, contacto
+- **Relación**: N prácticas
+
+#### 👨‍🏫 Profesor Supervisor
+Profesor que supervisa prácticas.
+- **Datos**: Especialidad, departamento
+- **Relación**: N prácticas supervisadas
+
+#### 🏢 Empresa
+Organización que recibe estudiantes en práctica.
+- **Datos**: Rubro, descripción corporativa
+- **Relación**: N jefes directos
+
+#### 👔 Jefe Directo
+Supervisor en la empresa.
+- **Datos**: Cargo, contacto
+- **Relación**: Pertenece a 1 empresa, supervisa N prácticas
+
+#### 📋 Práctica
+Registro de práctica profesional.
+- **Estados**: PENDIENTE, EN_CURSO, FINALIZADA, CANCELADA
+- **Auditoría**: Fechas de creación y modificación automáticas
+
+---
+
+## 🚀 Instalación y Configuración
+
+### Prerrequisitos
+
+- **Java 17** o superior
+- **Maven 3.8+**
+- **Git** (opcional)
+
+### Instalación Paso a Paso
+
+#### 1. Clonar el Repositorio
+```bash
+git clone https://github.com/tu-usuario/ev3web.git
+cd ev3web
+```
+
+#### 2. Configurar Base de Datos (Opcional)
+El archivo `application.properties` ya está configurado para H2:
 ```properties
-spring.datasource.url=jdbc:postgresql://localhost:5432/practicas_db
-spring.datasource.username=tu_usuario
-spring.datasource.password=tu_contraseña
-spring.jpa.database-platform=org.hibernate.dialect.PostgreSQLDialect
-spring.jpa.hibernate.ddl-auto=update
+spring.datasource.url=jdbc:h2:file:./data/practicas_db
+spring.h2.console.enabled=true
 ```
 
-Agregar dependencia en `pom.xml`:
-
-```xml
-<dependency>
-    <groupId>org.postgresql</groupId>
-    <artifactId>postgresql</artifactId>
-    <scope>runtime</scope>
-</dependency>
-```
-
-### Cambiar Puerto del Servidor
-
-En `application.properties`:
-
-```properties
-server.port=9090
-```
-
-### Inicialización de Datos
-
-Los datos de prueba se crean automáticamente mediante `DataInitializer.java` al iniciar la aplicación por primera vez. Si necesitas recrear los datos:
-
-1. Elimina la base de datos: `data/practicas_db.mv.db`
-2. Reinicia la aplicación
-
-## 🐛 Solución de Problemas
-
-### Error: "mvn: command not found"
-- Usa el Maven Wrapper: `.\mvnw.cmd spring-boot:run`
-- O instala Maven desde https://maven.apache.org/download.cgi
-
-### Error: "JAVA_HOME not found"
-- El script `iniciar-app.bat` lo detecta automáticamente
-- O configura manualmente: `$env:JAVA_HOME = "ruta/a/java"`
-
-### Error: "Port 8080 already in use"
-- Cambia el puerto en `application.properties`
-- O detén el proceso que usa el puerto 8080
-
-### Error 401: "Credenciales inválidas"
-- Verifica que la aplicación haya iniciado completamente
-- Los usuarios se crean automáticamente al iniciar
-- Si persiste, elimina `data/practicas_db.mv.db` y reinicia
-
-### Error de CORS
-- Verifica que el backend esté corriendo
-- La configuración de CORS permite todas las solicitudes en desarrollo
-
-## 📚 Modelo de Datos
-
-### Entidades Principales
-
-1. **Usuario** - Autenticación y autorización
-2. **Estudiante** - Información de estudiantes
-3. **ProfesorSupervisor** - Profesores que supervisan prácticas
-4. **Empresa** - Empresas donde se realizan prácticas
-5. **JefeDirecto** - Jefes directos en las empresas
-6. **Practica** - Registro de prácticas profesionales
-
-### Relaciones
-
-- Usuario (1) ──── (1) Estudiante
-- Usuario (1) ──── (1) ProfesorSupervisor
-- Estudiante (1) ──── (N) Practica
-- ProfesorSupervisor (1) ──── (N) Practica
-- Empresa (1) ──── (N) JefeDirecto
-- JefeDirecto (1) ──── (N) Practica
-
-## 📄 Licencia
-
-Proyecto académico - Colegio Técnico Profesional
-
-## 👨‍💻 Desarrollo
-
-### Compilar el Proyecto
-
+#### 3. Compilar el Proyecto
 ```bash
 mvn clean install
 ```
 
-### Ejecutar Tests
-
+#### 4. Ejecutar la Aplicación
 ```bash
-mvn test
+mvn spring-boot:run
 ```
 
-### Generar JAR Ejecutable
+#### 5. Acceder a la Aplicación
+- **Aplicación Web**: http://localhost:8080
+- **Consola H2**: http://localhost:8080/h2-console
 
-```bash
-mvn clean package
-java -jar target/practicas-profesionales-1.0.0.jar
+### Configuración de H2 Console
+
+```
+JDBC URL: jdbc:h2:file:./data/practicas_db
+User Name: sa
+Password: (dejar vacío)
 ```
 
 ---
 
+## 💻 Uso del Sistema
+
+### Usuarios de Prueba
+
+El sistema incluye datos de prueba precargados:
+
+| Usuario | Contraseña | Rol | Descripción |
+|---------|------------|-----|-------------|
+| `estudiante1` | `password123` | ESTUDIANTE | Juan Pérez González |
+| `estudiante2` | `password123` | ESTUDIANTE | María López Silva |
+| `profesor1` | `password123` | PROFESOR | Dr. Pedro Sánchez Muñoz |
+
+### Flujo de Trabajo
+
+#### Como Estudiante
+1. **Login** con credenciales de estudiante
+2. **Ver prácticas** propias en "📋 Mis Prácticas"
+3. **Crear nueva práctica** en "➕ Nueva Práctica"
+4. **Ver detalles** haciendo click en una tarjeta
+
+#### Como Profesor
+1. **Login** con credenciales de profesor
+2. **Ver todas las prácticas** del sistema
+3. **Crear prácticas** para cualquier estudiante
+4. **Editar prácticas** existentes (botón ✏️)
+5. **Editar entidades** desde el detalle (botones ✏️ en tarjetas)
+6. **Eliminar prácticas** (botón 🗑️)
+
+### Funcionalidades Especiales
+
+#### Cambio de Tema
+- Click en botón 🌙/☀️ en el header
+- Alterna entre modo oscuro y claro
+- Preferencia guardada en localStorage
+
+#### Edición Rápida
+- Desde el detalle de práctica, click en ✏️ de cualquier tarjeta
+- Edita Estudiante, Empresa, Jefe Directo o Profesor
+- Cambios reflejados inmediatamente
+
+---
+
+## 🔌 API REST
+
+### Endpoints Principales
+
+#### Autenticación
+```http
+POST /api/auth/login
+Content-Type: application/json
+
+{
+  "username": "profesor1",
+  "password": "password123"
+}
+
+Response: {
+  "token": "eyJhbGciOiJIUzI1NiIs...",
+  "username": "profesor1",
+  "rol": "PROFESOR",
+  "userId": 2,
+  "email": "profesor1@colegio.cl"
+}
+```
+
+#### Prácticas
+```http
+# Obtener todas las prácticas
+GET /api/practicas
+Authorization: Bearer {token}
+
+# Crear práctica
+POST /api/practicas
+Authorization: Bearer {token}
+Content-Type: application/json
+
+# Actualizar práctica
+PUT /api/practicas/{id}
+Authorization: Bearer {token}
+
+# Eliminar práctica
+DELETE /api/practicas/{id}
+Authorization: Bearer {token}
+```
+
+#### Estudiantes
+```http
+GET /api/estudiantes
+POST /api/estudiantes
+PUT /api/estudiantes/{id}
+```
+
+#### Empresas
+```http
+GET /api/empresas
+POST /api/empresas
+PUT /api/empresas/{id}
+```
+
+#### Profesores
+```http
+GET /api/profesores
+POST /api/profesores
+PUT /api/profesores/{id}
+```
+
+#### Jefes Directos
+```http
+GET /api/jefes-directos
+GET /api/jefes-directos/empresa/{empresaId}
+POST /api/jefes-directos
+PUT /api/jefes-directos/{id}
+```
+
+### Formato de Respuesta
+
+Todas las respuestas siguen el formato JSON estándar:
+
+**Éxito (200/201)**:
+```json
+{
+  "id": 1,
+  "campo": "valor"
+}
+```
+
+**Error (400/401/404)**:
+```json
+{
+  "timestamp": "2025-01-15T10:30:00",
+  "status": 400,
+  "error": "Bad Request",
+  "message": "Descripción del error"
+}
+```
+
+---
+
+## 🔒 Seguridad
+
+### Implementación de Seguridad
+
+#### JWT (JSON Web Tokens)
+- **Algoritmo**: HS256
+- **Expiración**: 24 horas
+- **Clave secreta**: Configurable en `application.properties`
+
+#### Spring Security
+```java
+@Configuration
+@EnableWebSecurity
+public class SecurityConfig {
+    // Configuración de filtros JWT
+    // Protección CSRF deshabilitada para API REST
+    // CORS habilitado para desarrollo
+}
+```
+
+#### Validaciones
+- `@NotBlank`: Campos obligatorios
+- `@Email`: Formato de email válido
+- `@Size`: Longitud de campos
+- `@Pattern`: Expresiones regulares (RUT, teléfono)
+
+#### Control de Acceso
+
+| Operación | Estudiante | Profesor |
+|-----------|------------|----------|
+| Ver prácticas propias | ✅ | ✅ |
+| Ver todas las prácticas | ❌ | ✅ |
+| Crear práctica | ✅ (solo propia) | ✅ (cualquiera) |
+| Editar práctica | ❌ | ✅ |
+| Eliminar práctica | ❌ | ✅ |
+| Editar entidades | ❌ | ✅ |
+
+---
+
+## 💾 Base de Datos H2
+
+### ¿Por qué H2?
+
+#### Ventajas Técnicas
+1. **Embebida**: No requiere instalación externa
+2. **Ligera**: Tamaño mínimo (~2MB)
+3. **Rápida**: Excelente rendimiento en memoria
+4. **Compatible**: SQL estándar (ANSI SQL)
+5. **Consola Web**: Interfaz gráfica integrada
+
+#### Casos de Uso Ideales
+- ✅ Desarrollo y pruebas
+- ✅ Prototipos y demos
+- ✅ Aplicaciones pequeñas/medianas
+- ✅ Entornos educativos
+- ✅ Testing automatizado
+
+#### Modos de Operación
+
+**Modo Archivo** (Actual):
+```properties
+spring.datasource.url=jdbc:h2:file:./data/practicas_db
+```
+- Datos persisten en disco
+- Sobrevive a reinicios
+
+**Modo Memoria**:
+```properties
+spring.datasource.url=jdbc:h2:mem:testdb
+```
+- Datos en RAM
+- Se pierde al reiniciar
+
+### Configuración de Persistencia
+
+```properties
+# create-drop: Borra y recrea al iniciar (desarrollo)
+spring.jpa.hibernate.ddl-auto=create-drop
+
+# update: Actualiza esquema sin borrar (producción)
+spring.jpa.hibernate.ddl-auto=update
+```
+
+### Consola H2
+
+Accede a la consola web en: http://localhost:8080/h2-console
+
+**Consultas Útiles**:
+```sql
+-- Ver todas las prácticas con fechas 2025
+SELECT * FROM practicas 
+WHERE YEAR(fecha_inicio) = 2025;
+
+-- Contar prácticas por estado
+SELECT estado, COUNT(*) as total 
+FROM practicas 
+GROUP BY estado;
+
+-- Estudiantes con más prácticas
+SELECT e.nombre_completo, COUNT(p.id) as total_practicas
+FROM estudiantes e
+LEFT JOIN practicas p ON e.id = p.estudiante_id
+GROUP BY e.nombre_completo
+ORDER BY total_practicas DESC;
+```
+
+---
+
+## 📸 Capturas de Pantalla
+
+### Login
+![Pantalla de Login](docs/screenshots/login.png)
+
+### Dashboard - Tema Oscuro
+![Dashboard Oscuro](docs/screenshots/dashboard-dark.png)
+
+### Dashboard - Tema Claro
+![Dashboard Claro](docs/screenshots/dashboard-light.png)
+
+### Detalle de Práctica
+![Detalle](docs/screenshots/detalle-practica.png)
+
+### Formulario de Edición
+![Edición](docs/screenshots/edicion-entidad.png)
+
+---
+
+## 📚 Documentación Adicional
+
+- [Informe Técnico Completo](INFORME_TECNICO.md)
+- [Guía de Desarrollo](docs/DESARROLLO.md)
+- [API Documentation](docs/API.md)
+- [Troubleshooting](docs/TROUBLESHOOTING.md)
+
+---
+
+## 👨‍💻 Autor
+
+**Plutonia**
+- Proyecto: Sistema de Gestión de Prácticas Profesionales
+- Curso: Desarrollo de Software Web II
+- Institución: IPSS
+- Año: 2025
+
+---
+
+
+
+## 🙏 Agradecimientos
+
+- Spring Boot Team por el excelente framework
+- H2 Database por la base de datos embebida
+- Comunidad de desarrolladores Java/Spring
+
+---
+
 **Versión**: 1.0.0  
-**Última actualización**: Diciembre 2024
+**Última actualización**: Diciembre 2025
