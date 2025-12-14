@@ -13,7 +13,6 @@ import com.colegio.practicas.repository.PracticaRepository;
 import com.colegio.practicas.repository.ProfesorSupervisorRepository;
 import com.colegio.practicas.repository.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
@@ -26,7 +25,6 @@ import java.time.LocalDate;
  */
 @Component
 @RequiredArgsConstructor
-@Slf4j
 public class DataInitializer implements CommandLineRunner {
 
     private final UsuarioRepository usuarioRepository;
@@ -41,11 +39,11 @@ public class DataInitializer implements CommandLineRunner {
     public void run(String... args) {
         // Solo inicializar si no hay usuarios
         if (usuarioRepository.count() == 0) {
-            log.info("Inicializando datos de prueba...");
+            System.out.println("Inicializando datos de prueba...");
             initializeData();
-            log.info("Datos de prueba inicializados correctamente");
+            System.out.println("Datos de prueba inicializados correctamente");
         } else {
-            log.info("Los datos ya existen, omitiendo inicialización");
+            System.out.println("Los datos ya existen, omitiendo inicialización");
         }
     }
 
@@ -98,7 +96,7 @@ public class DataInitializer implements CommandLineRunner {
 
         // Crear profesor
         ProfesorSupervisor profesor1 = new ProfesorSupervisor();
-        profesor1.setNombreCompleto("Dr. Pedro Sánchez Muñoz");
+        profesor1.setNombreCompleto("Pedro Sánchez Muñoz");
         profesor1.setEspecialidad("Informática");
         profesor1.setEmail("pedro.sanchez@colegio.cl");
         profesor1.setTelefono("+56956781234");

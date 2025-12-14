@@ -69,11 +69,12 @@ Sistema centralizado que permite:
 - Observaciones del profesor supervisor
 
 ### 🎨 Interfaz de Usuario
-- Diseño moderno con **glassmorphism**
-- **Tema claro/oscuro** con persistencia
+- Diseño **minimalista estilo Claude** con paleta cálida
+- Colores: Naranja/coral (#d4784c), beige/crema (#f5f3f0), gris carbón (#222222)
+- **Iconos SVG** profesionales (sin emojis)
+- **Tema claro/oscuro** con persistencia en localStorage
 - Responsive design (móvil, tablet, desktop)
-- Animaciones suaves y transiciones
-- Notificaciones toast
+- Transiciones suaves y minimalistas
 
 ### ✏️ Edición Avanzada
 - Edición de entidades desde el detalle de práctica
@@ -324,7 +325,7 @@ El sistema incluye datos de prueba precargados:
 |---------|------------|-----|-------------|
 | `estudiante1` | `password123` | ESTUDIANTE | Juan Pérez González |
 | `estudiante2` | `password123` | ESTUDIANTE | María López Silva |
-| `profesor1` | `password123` | PROFESOR | Dr. Pedro Sánchez Muñoz |
+| `profesor1` | `password123` | PROFESOR | Pedro Sánchez Muñoz |
 
 ### Flujo de Trabajo
 
@@ -345,14 +346,16 @@ El sistema incluye datos de prueba precargados:
 ### Funcionalidades Especiales
 
 #### Cambio de Tema
-- Click en botón 🌙/☀️ en el header
-- Alterna entre modo oscuro y claro
+- Click en icono de luna/sol (SVG) en el header
+- Alterna entre modo oscuro (gris carbón) y claro (beige/crema)
 - Preferencia guardada en localStorage
+- Diseño minimalista tipo Claude
 
 #### Edición Rápida
-- Desde el detalle de práctica, click en ✏️ de cualquier tarjeta
+- Desde el detalle de práctica, click en icono de edición (SVG) de cualquier tarjeta
 - Edita Estudiante, Empresa, Jefe Directo o Profesor
 - Cambios reflejados inmediatamente
+- Iconos SVG minimalistas en todos los botones
 
 ---
 

@@ -18,7 +18,6 @@ import java.util.List;
  */
 @Entity
 @Table(name = "jefes_directos")
-@Data
 @NoArgsConstructor
 @AllArgsConstructor
 public class JefeDirecto {
@@ -54,4 +53,25 @@ public class JefeDirecto {
     @OneToMany(mappedBy = "jefeDirecto", cascade = CascadeType.ALL)
     @JsonIgnore
     private List<Practica> practicas = new ArrayList<>();
+
+
+    // Getters and Setters
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+
+    public String getNombreCompleto() { return nombreCompleto; }
+    public void setNombreCompleto(String nombreCompleto) { this.nombreCompleto = nombreCompleto; }
+
+    public String getCargo() { return cargo; }
+    public void setCargo(String cargo) { this.cargo = cargo; }
+
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+
+    public String getTelefono() { return telefono; }
+    public void setTelefono(String telefono) { this.telefono = telefono; }
+
+    public Empresa getEmpresa() { return empresa; }
+    public void setEmpresa(Empresa empresa) { this.empresa = empresa; }
+
 }

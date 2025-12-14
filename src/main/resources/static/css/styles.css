@@ -1,139 +1,137 @@
 /* ========================================
-   CSS Variables & Design System
+   CSS Variables & Design System - Claude Style
    ======================================== */
 :root {
-    /* Colors - Vibrant Modern Palette */
-    --primary: #6366f1;
-    --primary-dark: #4f46e5;
-    --primary-light: #818cf8;
-    --secondary: #ec4899;
-    --secondary-dark: #db2777;
-    --accent: #14b8a6;
-    --success: #10b981;
+    /* Colors - Warm Claude Palette */
+    --primary: #d4784c;
+    --primary-hover: #c2653b;
+    --success: #16a34a;
     --warning: #f59e0b;
-    --error: #ef4444;
-    
-    /* Backgrounds */
-    --bg-primary: #0f172a;
-    --bg-secondary: #1e293b;
-    --bg-tertiary: #334155;
-    --bg-glass: rgba(255, 255, 255, 0.05);
-    
-    /* Text */
-    --text-primary: #f1f5f9;
-    --text-secondary: #cbd5e1;
-    --text-muted: #94a3b8;
-    
+    --error: #dc2626;
+
+    /* Backgrounds - Dark Theme (Warm grays, not pure black) */
+    --bg-primary: #222222;
+    --bg-secondary: #2b2b2b;
+    --bg-tertiary: #353535;
+    --bg-hover: #3a3a3a;
+
+    /* Text - Dark Theme */
+    --text-primary: #ececec;
+    --text-secondary: #9d9d9d;
+    --text-muted: #717171;
+
+    /* Borders */
+    --border-primary: #3e3e3e;
+    --border-secondary: #313131;
+    --border-focus: #d4784c;
+
     /* Spacing */
     --spacing-xs: 0.5rem;
     --spacing-sm: 1rem;
     --spacing-md: 1.5rem;
     --spacing-lg: 2rem;
     --spacing-xl: 3rem;
-    
-    /* Border Radius */
-    --radius-sm: 0.5rem;
-    --radius-md: 1rem;
-    --radius-lg: 1.5rem;
-    
-    /* Shadows */
-    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
-    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.2);
-    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.3);
-    --shadow-glow: 0 0 20px rgba(99, 102, 241, 0.3);
-    
+
+    /* Border Radius - More subtle */
+    --radius-sm: 0.375rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+
+    /* Shadows - Minimal */
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 1px 3px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+
     /* Transitions */
-    --transition-fast: 0.2s ease;
-    --transition-normal: 0.3s ease;
-    --transition-slow: 0.5s ease;
+    --transition-fast: 0.15s ease;
+    --transition-normal: 0.2s ease;
+    --transition-slow: 0.3s ease;
 }
 
 /* ========================================
-   Light Theme Variables
+   Light Theme Variables - Claude Warm Tones
    ======================================== */
 [data-theme="light"] {
-    /* Colors - Same vibrant palette */
-    --primary: #6366f1;
-    --primary-dark: #4f46e5;
-    --primary-light: #818cf8;
-    --secondary: #ec4899;
-    --secondary-dark: #db2777;
-    --accent: #14b8a6;
-    --success: #10b981;
+    /* Colors - Same warm palette */
+    --primary: #d4784c;
+    --primary-hover: #c2653b;
+    --success: #16a34a;
     --warning: #f59e0b;
-    --error: #ef4444;
-    
-    /* Backgrounds - Light theme */
-    --bg-primary: #f8fafc;
-    --bg-secondary: #f1f5f9;
-    --bg-tertiary: #e2e8f0;
-    --bg-glass: rgba(255, 255, 255, 0.7);
-    
+    --error: #dc2626;
+
+    /* Backgrounds - Light theme (Beige/Cream tones) */
+    --bg-primary: #f5f3f0;
+    --bg-secondary: #ebe8e4;
+    --bg-tertiary: #e0dcd7;
+    --bg-hover: #dad6d1;
+
     /* Text - Dark text for light theme */
-    --text-primary: #0f172a;
-    --text-secondary: #475569;
-    --text-muted: #64748b;
-    
-    /* Shadows - Lighter shadows */
-    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
-    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
-    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
-    --shadow-glow: 0 0 20px rgba(99, 102, 241, 0.2);
+    --text-primary: #2d2d2d;
+    --text-secondary: #686868;
+    --text-muted: #8f8f8f;
+
+    /* Borders */
+    --border-primary: #d4d0cb;
+    --border-secondary: #e5e2dd;
+    --border-focus: #d4784c;
+
+    /* Shadows - Light theme */
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 1px 3px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
 }
 
 [data-theme="light"] body {
-    background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 50%, #f8fafc 100%);
+    background: var(--bg-primary);
 }
 
 [data-theme="light"] body::before {
-    background: 
-        radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.05) 0%, transparent 50%),
-        radial-gradient(circle at 80% 80%, rgba(236, 72, 153, 0.05) 0%, transparent 50%);
+    display: none;
 }
 
 [data-theme="light"] .glass-card {
-    background: rgba(255, 255, 255, 0.8);
-    border: 1px solid rgba(0, 0, 0, 0.1);
+    background: var(--bg-primary);
+    border: 1px solid var(--border-primary);
 }
 
 [data-theme="light"] .form-group input,
 [data-theme="light"] .form-group select,
 [data-theme="light"] .form-group textarea {
-    background: rgba(255, 255, 255, 0.9);
-    border: 1px solid rgba(0, 0, 0, 0.15);
+    background: var(--bg-primary);
+    border: 1px solid var(--border-primary);
 }
 
 [data-theme="light"] .form-group select option {
-    background: white !important;
+    background: var(--bg-primary) !important;
     color: var(--text-primary) !important;
 }
 
 [data-theme="light"] .practica-card {
-    background: rgba(255, 255, 255, 0.8);
-    border: 1px solid rgba(0, 0, 0, 0.1);
+    background: var(--bg-primary);
+    border: 1px solid var(--border-primary);
 }
 
 [data-theme="light"] .detail-section {
-    background: rgba(0, 0, 0, 0.02);
-    border: 1px solid rgba(0, 0, 0, 0.08);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-primary);
 }
 
 [data-theme="light"] .btn-secondary {
-    background: rgba(0, 0, 0, 0.05);
-    border: 1px solid rgba(0, 0, 0, 0.15);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-primary);
 }
 
 [data-theme="light"] .btn-secondary:hover {
-    background: rgba(0, 0, 0, 0.1);
+    background: var(--bg-tertiary);
 }
 
 [data-theme="light"] .tab-btn {
-    background: rgba(0, 0, 0, 0.03);
-    border: 1px solid rgba(0, 0, 0, 0.1);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-primary);
 }
 
 [data-theme="light"] .tab-btn:hover {
-    background: rgba(0, 0, 0, 0.08);
+    background: var(--bg-hover);
 }
 
 [data-theme="light"] ::-webkit-scrollbar-track {
@@ -151,40 +149,24 @@
 }
 
 body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
-    background-attachment: fixed;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif;
+    background: var(--bg-primary);
     color: var(--text-primary);
     line-height: 1.6;
     min-height: 100vh;
     overflow-x: hidden;
 }
 
-/* Animated Background */
-body::before {
-    content: '';
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: 
-        radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
-        radial-gradient(circle at 80% 80%, rgba(236, 72, 153, 0.1) 0%, transparent 50%);
-    pointer-events: none;
-    z-index: -1;
-}
+/* No animated background */
 
 /* ========================================
-   Glassmorphism Card
+   Simple Card (no glassmorphism)
    ======================================== */
 .glass-card {
-    background: var(--bg-glass);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-primary);
     border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-lg);
+    box-shadow: var(--shadow-md);
 }
 
 /* ========================================
@@ -227,11 +209,9 @@ body::before {
     margin-bottom: var(--spacing-lg);
 }
 
-.modal-header h1, .modal-header h2 {
-    background: linear-gradient(135deg, var(--primary-light), var(--secondary));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+.modal-header h1,
+.modal-header h2 {
+    color: var(--text-primary);
     margin-bottom: var(--spacing-xs);
 }
 
@@ -298,8 +278,8 @@ body::before {
 .form-group input,
 .form-group select,
 .form-group textarea {
-    background: rgba(30, 41, 59, 0.8);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--bg-primary);
+    border: 1px solid var(--border-primary);
     border-radius: var(--radius-sm);
     padding: 0.75rem 1rem;
     color: var(--text-primary);
@@ -308,14 +288,13 @@ body::before {
     transition: all var(--transition-fast);
 }
 
-/* Estilos para las opciones del select - Solución al problema de texto blanco sobre fondo blanco */
+/* Select options styling */
 .form-group select option {
     background: var(--bg-secondary) !important;
     color: var(--text-primary) !important;
     padding: 0.75rem 1rem;
 }
 
-/* Para navegadores que soportan styling de option */
 .form-group select option:checked,
 .form-group select option:focus {
     background: var(--primary) !important;
@@ -323,11 +302,10 @@ body::before {
 }
 
 .form-group select option:hover {
-    background: var(--primary-dark) !important;
+    background: var(--primary-hover) !important;
     color: white !important;
 }
 
-/* Estilo adicional para cuando el select está abierto */
 .form-group select:focus option {
     background: var(--bg-secondary) !important;
     color: var(--text-primary) !important;
@@ -342,9 +320,9 @@ body::before {
 .form-group select:focus,
 .form-group textarea:focus {
     outline: none;
-    border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
-    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    background: var(--bg-primary);
 }
 
 /* Forzar color de texto en selects - Compatibilidad con todos los navegadores */
@@ -381,7 +359,7 @@ body::before {
 }
 
 /* ========================================
-   Buttons
+   Buttons - Minimal Style
    ======================================== */
 .btn {
     padding: 0.75rem 1.5rem;
@@ -391,57 +369,43 @@ body::before {
     font-size: 1rem;
     cursor: pointer;
     transition: all var(--transition-fast);
-    position: relative;
-    overflow: hidden;
-}
-
-.btn::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 0;
-    height: 0;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.2);
-    transform: translate(-50%, -50%);
-    transition: width 0.6s, height 0.6s;
-}
-
-.btn:active::before {
-    width: 300px;
-    height: 300px;
 }
 
 .btn-primary {
-    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    background: var(--primary);
     color: white;
-    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
 }
 
 .btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.6);
+    background: var(--primary-hover);
 }
 
 .btn-secondary {
-    background: rgba(255, 255, 255, 0.1);
+    background: var(--bg-tertiary);
     color: var(--text-primary);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid var(--border-primary);
 }
 
 .btn-secondary:hover {
-    background: rgba(255, 255, 255, 0.15);
+    background: var(--bg-hover);
 }
 
 .btn-danger {
-    background: linear-gradient(135deg, var(--error), #dc2626);
+    background: var(--error);
     color: white;
 }
 
+.btn-danger:hover {
+    background: #b91c1c;
+}
+
 .btn-success {
-    background: linear-gradient(135deg, var(--success), #059669);
+    background: var(--success);
     color: white;
+}
+
+.btn-success:hover {
+    background: #15803d;
 }
 
 .btn-block {
@@ -456,7 +420,6 @@ body::before {
 .btn:disabled {
     opacity: 0.5;
     cursor: not-allowed;
-    transform: none !important;
 }
 
 /* ========================================
@@ -465,6 +428,12 @@ body::before {
 .app-container {
     min-height: 100vh;
     padding: var(--spacing-md);
+    display: flex;
+    flex-direction: column;
+}
+
+.main-content {
+    flex: 1;
 }
 
 .app-header {
@@ -483,10 +452,7 @@ body::before {
 
 .header-content h1 {
     font-size: 1.75rem;
-    background: linear-gradient(135deg, var(--primary-light), var(--secondary));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: var(--text-primary);
 }
 
 .user-info {
@@ -497,7 +463,8 @@ body::before {
 
 .user-badge {
     padding: 0.5rem 1rem;
-    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    background: var(--primary);
+    color: white;
     border-radius: var(--radius-md);
     font-weight: 600;
     font-size: 0.9rem;
@@ -515,8 +482,8 @@ body::before {
 
 .tab-btn {
     padding: 0.75rem 1.5rem;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-primary);
     border-radius: var(--radius-sm);
     color: var(--text-secondary);
     font-weight: 500;
@@ -525,15 +492,14 @@ body::before {
 }
 
 .tab-btn:hover {
-    background: rgba(255, 255, 255, 0.1);
+    background: var(--bg-tertiary);
     color: var(--text-primary);
 }
 
 .tab-btn.active {
-    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    background: var(--primary);
     color: white;
-    border-color: transparent;
-    box-shadow: var(--shadow-glow);
+    border-color: var(--primary);
 }
 
 .tab-content {
@@ -564,7 +530,8 @@ body::before {
 
 .badge {
     padding: 0.5rem 1rem;
-    background: linear-gradient(135deg, var(--accent), #0d9488);
+    background: var(--primary);
+    color: white;
     border-radius: var(--radius-md);
     font-weight: 600;
     font-size: 0.9rem;
@@ -580,31 +547,17 @@ body::before {
 }
 
 .practica-card {
-    background: var(--bg-glass);
-    backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-primary);
     border-radius: var(--radius-lg);
     padding: var(--spacing-lg);
     transition: all var(--transition-normal);
     cursor: pointer;
-    position: relative;
-    overflow: hidden;
-}
-
-.practica-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 4px;
-    background: linear-gradient(90deg, var(--primary), var(--secondary));
 }
 
 .practica-card:hover {
-    transform: translateY(-5px);
-    box-shadow: var(--shadow-lg), var(--shadow-glow);
-    border-color: rgba(99, 102, 241, 0.5);
+    border-color: var(--primary);
+    box-shadow: var(--shadow-lg);
 }
 
 .practica-header {
@@ -692,14 +645,14 @@ body::before {
 }
 
 .detail-section {
-    background: rgba(255, 255, 255, 0.03);
+    background: var(--bg-tertiary);
     padding: var(--spacing-md);
     border-radius: var(--radius-md);
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-primary);
 }
 
 .detail-section h3 {
-    color: var(--primary-light);
+    color: var(--primary);
     margin-bottom: var(--spacing-md);
     font-size: 1.1rem;
 }
@@ -799,6 +752,7 @@ body::before {
     from {
         opacity: 0;
     }
+
     to {
         opacity: 1;
     }
@@ -809,6 +763,7 @@ body::before {
         opacity: 0;
         transform: translateY(30px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -820,6 +775,7 @@ body::before {
         opacity: 0;
         transform: translateY(-30px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -831,6 +787,7 @@ body::before {
         opacity: 0;
         transform: translateX(100px);
     }
+
     to {
         opacity: 1;
         transform: translateX(0);
@@ -845,25 +802,25 @@ body::before {
         flex-direction: column;
         text-align: center;
     }
-    
+
     .practicas-grid {
         grid-template-columns: 1fr;
     }
-    
+
     .form-row {
         grid-template-columns: 1fr;
     }
-    
+
     .modal-content {
         width: 95%;
         padding: var(--spacing-md);
     }
-    
+
     .toast-container {
         left: var(--spacing-sm);
         right: var(--spacing-sm);
     }
-    
+
     .toast {
         min-width: auto;
     }
@@ -887,4 +844,43 @@ body::before {
 
 ::-webkit-scrollbar-thumb:hover {
     background: linear-gradient(180deg, var(--primary-light), var(--secondary));
+}
+
+/* ========================================
+   Footer
+   ======================================== */
+.app-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    margin-top: 0;
+    padding: var(--spacing-md);
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+
+    /* Override glass-card borders/radius for full-width bar look */
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+    background: var(--bg-secondary);
+    /* Ensure opaque background */
+    z-index: 1000;
+}
+
+.app-container {
+    padding-bottom: 200px;
+    /* Space for fixed footer */
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-content p {
+    margin-bottom: var(--spacing-xs);
+}
+
+.footer-content strong {
+    color: var(--primary);
 }

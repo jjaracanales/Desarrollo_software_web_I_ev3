@@ -3,18 +3,12 @@ package com.colegio.practicas.dto;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
 
 import java.time.LocalDate;
 
 /**
  * DTO para operaciones CRUD de Práctica
  */
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
 public class PracticaDTO {
 
     private Long id;
@@ -62,4 +56,224 @@ public class PracticaDTO {
     private String profesorNombre;
     private String profesorEmail;
     private String profesorTelefono;
+
+    // Constructores
+    public PracticaDTO() {
+    }
+
+    public PracticaDTO(Long id, LocalDate fechaInicio, LocalDate fechaTermino, String descripcionActividades,
+            String estado, String observaciones, Long estudianteId, Long jefeDirectoId,
+            Long profesorSupervisorId, String estudianteNombre, String estudianteRut, String estudianteCarrera,
+            String jefeDirectoNombre, String jefeDirectoCargo, String jefeDirectoEmail, String jefeDirectoTelefono,
+            Long empresaId, String empresaNombre, String empresaDireccion, String empresaTelefono,
+            String profesorNombre, String profesorEmail, String profesorTelefono) {
+        this.id = id;
+        this.fechaInicio = fechaInicio;
+        this.fechaTermino = fechaTermino;
+        this.descripcionActividades = descripcionActividades;
+        this.estado = estado;
+        this.observaciones = observaciones;
+        this.estudianteId = estudianteId;
+        this.jefeDirectoId = jefeDirectoId;
+        this.profesorSupervisorId = profesorSupervisorId;
+        this.estudianteNombre = estudianteNombre;
+        this.estudianteRut = estudianteRut;
+        this.estudianteCarrera = estudianteCarrera;
+        this.jefeDirectoNombre = jefeDirectoNombre;
+        this.jefeDirectoCargo = jefeDirectoCargo;
+        this.jefeDirectoEmail = jefeDirectoEmail;
+        this.jefeDirectoTelefono = jefeDirectoTelefono;
+        this.empresaId = empresaId;
+        this.empresaNombre = empresaNombre;
+        this.empresaDireccion = empresaDireccion;
+        this.empresaTelefono = empresaTelefono;
+        this.profesorNombre = profesorNombre;
+        this.profesorEmail = profesorEmail;
+        this.profesorTelefono = profesorTelefono;
+    }
+
+    // Getters and Setters
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public LocalDate getFechaInicio() {
+        return fechaInicio;
+    }
+
+    public void setFechaInicio(LocalDate fechaInicio) {
+        this.fechaInicio = fechaInicio;
+    }
+
+    public LocalDate getFechaTermino() {
+        return fechaTermino;
+    }
+
+    public void setFechaTermino(LocalDate fechaTermino) {
+        this.fechaTermino = fechaTermino;
+    }
+
+    public String getDescripcionActividades() {
+        return descripcionActividades;
+    }
+
+    public void setDescripcionActividades(String descripcionActividades) {
+        this.descripcionActividades = descripcionActividades;
+    }
+
+    public String getEstado() {
+        return estado;
+    }
+
+    public void setEstado(String estado) {
+        this.estado = estado;
+    }
+
+    public String getObservaciones() {
+        return observaciones;
+    }
+
+    public void setObservaciones(String observaciones) {
+        this.observaciones = observaciones;
+    }
+
+    public Long getEstudianteId() {
+        return estudianteId;
+    }
+
+    public void setEstudianteId(Long estudianteId) {
+        this.estudianteId = estudianteId;
+    }
+
+    public Long getJefeDirectoId() {
+        return jefeDirectoId;
+    }
+
+    public void setJefeDirectoId(Long jefeDirectoId) {
+        this.jefeDirectoId = jefeDirectoId;
+    }
+
+    public Long getProfesorSupervisorId() {
+        return profesorSupervisorId;
+    }
+
+    public void setProfesorSupervisorId(Long profesorSupervisorId) {
+        this.profesorSupervisorId = profesorSupervisorId;
+    }
+
+    public String getEstudianteNombre() {
+        return estudianteNombre;
+    }
+
+    public void setEstudianteNombre(String estudianteNombre) {
+        this.estudianteNombre = estudianteNombre;
+    }
+
+    public String getEstudianteRut() {
+        return estudianteRut;
+    }
+
+    public void setEstudianteRut(String estudianteRut) {
+        this.estudianteRut = estudianteRut;
+    }
+
+    public String getEstudianteCarrera() {
+        return estudianteCarrera;
+    }
+
+    public void setEstudianteCarrera(String estudianteCarrera) {
+        this.estudianteCarrera = estudianteCarrera;
+    }
+
+    public String getJefeDirectoNombre() {
+        return jefeDirectoNombre;
+    }
+
+    public void setJefeDirectoNombre(String jefeDirectoNombre) {
+        this.jefeDirectoNombre = jefeDirectoNombre;
+    }
+
+    public String getJefeDirectoCargo() {
+        return jefeDirectoCargo;
+    }
+
+    public void setJefeDirectoCargo(String jefeDirectoCargo) {
+        this.jefeDirectoCargo = jefeDirectoCargo;
+    }
+
+    public String getJefeDirectoEmail() {
+        return jefeDirectoEmail;
+    }
+
+    public void setJefeDirectoEmail(String jefeDirectoEmail) {
+        this.jefeDirectoEmail = jefeDirectoEmail;
+    }
+
+    public String getJefeDirectoTelefono() {
+        return jefeDirectoTelefono;
+    }
+
+    public void setJefeDirectoTelefono(String jefeDirectoTelefono) {
+        this.jefeDirectoTelefono = jefeDirectoTelefono;
+    }
+
+    public Long getEmpresaId() {
+        return empresaId;
+    }
+
+    public void setEmpresaId(Long empresaId) {
+        this.empresaId = empresaId;
+    }
+
+    public String getEmpresaNombre() {
+        return empresaNombre;
+    }
+
+    public void setEmpresaNombre(String empresaNombre) {
+        this.empresaNombre = empresaNombre;
+    }
+
+    public String getEmpresaDireccion() {
+        return empresaDireccion;
+    }
+
+    public void setEmpresaDireccion(String empresaDireccion) {
+        this.empresaDireccion = empresaDireccion;
+    }
+
+    public String getEmpresaTelefono() {
+        return empresaTelefono;
+    }
+
+    public void setEmpresaTelefono(String empresaTelefono) {
+        this.empresaTelefono = empresaTelefono;
+    }
+
+    public String getProfesorNombre() {
+        return profesorNombre;
+    }
+
+    public void setProfesorNombre(String profesorNombre) {
+        this.profesorNombre = profesorNombre;
+    }
+
+    public String getProfesorEmail() {
+        return profesorEmail;
+    }
+
+    public void setProfesorEmail(String profesorEmail) {
+        this.profesorEmail = profesorEmail;
+    }
+
+    public String getProfesorTelefono() {
+        return profesorTelefono;
+    }
+
+    public void setProfesorTelefono(String profesorTelefono) {
+        this.profesorTelefono = profesorTelefono;
+    }
 }

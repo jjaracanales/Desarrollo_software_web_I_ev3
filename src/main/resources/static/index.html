@@ -47,10 +47,23 @@
         <!-- Header -->
         <header class="app-header glass-card">
             <div class="header-content">
-                <h1>📚 Sistema de Prácticas Profesionales</h1>
+                <h1>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round"
+                        style="display: inline-block; vertical-align: middle; margin-right: 8px;">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                    </svg>
+                    Sistema de Prácticas Profesionales
+                </h1>
                 <div class="user-info">
                     <button id="themeToggle" class="btn btn-secondary btn-sm" title="Cambiar tema">
-                        <span id="themeIcon">🌙</span>
+                        <span id="themeIcon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                            </svg>
+                        </span>
                     </button>
                     <span id="userDisplay" class="user-badge"></span>
                     <button id="logoutBtn" class="btn btn-secondary btn-sm">Cerrar Sesión</button>
@@ -62,8 +75,28 @@
         <main class="main-content">
             <!-- Navigation Tabs -->
             <nav class="tabs">
-                <button class="tab-btn active" data-tab="lista">📋 Mis Prácticas</button>
-                <button class="tab-btn" data-tab="nueva">➕ Nueva Práctica</button>
+                <button class="tab-btn active" data-tab="lista">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round"
+                        style="display: inline-block; vertical-align: middle; margin-right: 6px;">
+                        <line x1="8" y1="6" x2="21" y2="6" />
+                        <line x1="8" y1="12" x2="21" y2="12" />
+                        <line x1="8" y1="18" x2="21" y2="18" />
+                        <line x1="3" y1="6" x2="3.01" y2="6" />
+                        <line x1="3" y1="12" x2="3.01" y2="12" />
+                        <line x1="3" y1="18" x2="3.01" y2="18" />
+                    </svg>
+                    Mis Prácticas
+                </button>
+                <button class="tab-btn" data-tab="nueva">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round"
+                        style="display: inline-block; vertical-align: middle; margin-right: 6px;">
+                        <line x1="12" y1="5" x2="12" y2="19" />
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                    </svg>
+                    Nueva Práctica
+                </button>
             </nav>
 
             <!-- Tab Content: Lista de Prácticas -->
@@ -91,7 +124,7 @@
                                     <option value="">Seleccione un estudiante</option>
                                 </select>
                                 <button type="button" class="btn btn-secondary btn-sm" onclick="abrirModalEstudiante()"
-                                    title="Agregar nuevo estudiante" style="padding: 0.75rem 1rem;">➕</button>
+                                    title="Agregar nuevo estudiante" style="padding: 0.75rem 1rem;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
                             </div>
                         </div>
                         <div class="form-group">
@@ -101,7 +134,7 @@
                                     <option value="">Seleccione un profesor</option>
                                 </select>
                                 <button type="button" class="btn btn-secondary btn-sm" onclick="abrirModalProfesor()"
-                                    title="Agregar nuevo profesor" style="padding: 0.75rem 1rem;">➕</button>
+                                    title="Agregar nuevo profesor" style="padding: 0.75rem 1rem;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
                             </div>
                         </div>
                     </div>
@@ -114,7 +147,7 @@
                                     <option value="">Seleccione una empresa</option>
                                 </select>
                                 <button type="button" class="btn btn-secondary btn-sm" onclick="abrirModalEmpresa()"
-                                    title="Agregar nueva empresa" style="padding: 0.75rem 1rem;">➕</button>
+                                    title="Agregar nueva empresa" style="padding: 0.75rem 1rem;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
                             </div>
                         </div>
                         <div class="form-group">
@@ -125,7 +158,7 @@
                                 </select>
                                 <button type="button" class="btn btn-secondary btn-sm" id="btnAgregarJefe"
                                     onclick="abrirModalJefeDirecto()" title="Agregar nuevo jefe directo"
-                                    style="padding: 0.75rem 1rem;" disabled>➕</button>
+                                    style="padding: 0.75rem 1rem;" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
                             </div>
                         </div>
                     </div>
@@ -172,6 +205,16 @@
                 </form>
             </section>
         </main>
+
+        <!-- Footer -->
+        <footer class="app-footer glass-card" style="margin-top: 2rem;">
+            <div class="footer-content">
+                <p><strong>Evaluación Unidad 3</strong></p>
+                <p>Grupo Plutonia</p>
+                <p>Integrantes: Adolfo Campos, Jose Jara, Francisco Bernal, Raul Veloso</p>
+                <p>Sección 50-51</p>
+            </div>
+        </footer>
     </div>
 
     <!-- Modal de Detalles de Práctica -->
@@ -194,7 +237,7 @@
     <div id="editModal" class="modal">
         <div class="modal-content modal-large glass-card">
             <div class="modal-header">
-                <h2>✏️ Editar Práctica</h2>
+                <h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: inline-block; vertical-align: middle; margin-right: 6px;"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Editar Práctica</h2>
                 <button class="modal-close" id="closeEditModal">&times;</button>
             </div>
             <div class="modal-body">
@@ -278,7 +321,7 @@
     <div id="modalEstudiante" class="modal">
         <div class="modal-content glass-card">
             <div class="modal-header">
-                <h2>➕ Nuevo Estudiante</h2>
+                <h2><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Nuevo Estudiante</h2>
                 <button class="modal-close" onclick="cerrarModalEstudiante()">&times;</button>
             </div>
             <div class="modal-body">
@@ -321,7 +364,7 @@
     <div id="modalEmpresa" class="modal">
         <div class="modal-content glass-card">
             <div class="modal-header">
-                <h2>➕ Nueva Empresa</h2>
+                <h2><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Nueva Empresa</h2>
                 <button class="modal-close" onclick="cerrarModalEmpresa()">&times;</button>
             </div>
             <div class="modal-body">
@@ -363,7 +406,7 @@
     <div id="modalProfesor" class="modal">
         <div class="modal-content glass-card">
             <div class="modal-header">
-                <h2>➕ Nuevo Profesor Supervisor</h2>
+                <h2><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Nuevo Profesor Supervisor</h2>
                 <button class="modal-close" onclick="cerrarModalProfesor()">&times;</button>
             </div>
             <div class="modal-body">
@@ -402,7 +445,7 @@
     <div id="modalJefeDirecto" class="modal">
         <div class="modal-content glass-card">
             <div class="modal-header">
-                <h2>➕ Nuevo Jefe Directo</h2>
+                <h2><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Nuevo Jefe Directo</h2>
                 <button class="modal-close" onclick="cerrarModalJefeDirecto()">&times;</button>
             </div>
             <div class="modal-body">
@@ -443,7 +486,7 @@
     <div id="modalEditarEstudiante" class="modal">
         <div class="modal-content glass-card">
             <div class="modal-header">
-                <h2>✏️ Editar Estudiante</h2>
+                <h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: inline-block; vertical-align: middle; margin-right: 6px;"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Editar Estudiante</h2>
                 <button class="modal-close" onclick="cerrarModalEditarEstudiante()">&times;</button>
             </div>
             <div class="modal-body">
@@ -487,7 +530,7 @@
     <div id="modalEditarEmpresa" class="modal">
         <div class="modal-content glass-card">
             <div class="modal-header">
-                <h2>✏️ Editar Empresa</h2>
+                <h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: inline-block; vertical-align: middle; margin-right: 6px;"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Editar Empresa</h2>
                 <button class="modal-close" onclick="cerrarModalEditarEmpresa()">&times;</button>
             </div>
             <div class="modal-body">
@@ -531,7 +574,7 @@
     <div id="modalEditarJefeDirecto" class="modal">
         <div class="modal-content glass-card">
             <div class="modal-header">
-                <h2>✏️ Editar Jefe Directo</h2>
+                <h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: inline-block; vertical-align: middle; margin-right: 6px;"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Editar Jefe Directo</h2>
                 <button class="modal-close" onclick="cerrarModalEditarJefeDirecto()">&times;</button>
             </div>
             <div class="modal-body">
@@ -567,7 +610,7 @@
     <div id="modalEditarProfesor" class="modal">
         <div class="modal-content glass-card">
             <div class="modal-header">
-                <h2>✏️ Editar Profesor Supervisor</h2>
+                <h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: inline-block; vertical-align: middle; margin-right: 6px;"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Editar Profesor Supervisor</h2>
                 <button class="modal-close" onclick="cerrarModalEditarProfesor()">&times;</button>
             </div>
             <div class="modal-body">

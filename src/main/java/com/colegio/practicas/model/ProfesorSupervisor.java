@@ -18,7 +18,6 @@ import java.util.List;
  */
 @Entity
 @Table(name = "profesores_supervisores")
-@Data
 @NoArgsConstructor
 @AllArgsConstructor
 public class ProfesorSupervisor {
@@ -55,4 +54,28 @@ public class ProfesorSupervisor {
     @OneToMany(mappedBy = "profesorSupervisor", cascade = CascadeType.ALL)
     @JsonIgnore
     private List<Practica> practicas = new ArrayList<>();
+
+
+    // Getters and Setters
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+
+    public String getNombreCompleto() { return nombreCompleto; }
+    public void setNombreCompleto(String nombreCompleto) { this.nombreCompleto = nombreCompleto; }
+
+    public String getEspecialidad() { return especialidad; }
+    public void setEspecialidad(String especialidad) { this.especialidad = especialidad; }
+
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+
+    public String getTelefono() { return telefono; }
+    public void setTelefono(String telefono) { this.telefono = telefono; }
+
+    public String getDepartamento() { return departamento; }
+    public void setDepartamento(String departamento) { this.departamento = departamento; }
+
+    public Usuario getUsuario() { return usuario; }
+    public void setUsuario(Usuario usuario) { this.usuario = usuario; }
+
 }
