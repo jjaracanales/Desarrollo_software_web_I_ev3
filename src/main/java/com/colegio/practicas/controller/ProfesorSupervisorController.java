@@ -5,7 +5,6 @@ import com.colegio.practicas.model.Usuario;
 import com.colegio.practicas.repository.ProfesorSupervisorRepository;
 import com.colegio.practicas.repository.UsuarioRepository;
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -18,13 +17,19 @@ import java.util.List;
  */
 @RestController
 @RequestMapping("/api/profesores")
-@RequiredArgsConstructor
 @CrossOrigin(origins = "*")
 public class ProfesorSupervisorController {
 
     private final ProfesorSupervisorRepository profesorRepository;
     private final UsuarioRepository usuarioRepository;
     private final PasswordEncoder passwordEncoder;
+
+    public ProfesorSupervisorController(ProfesorSupervisorRepository profesorRepository,
+            UsuarioRepository usuarioRepository, PasswordEncoder passwordEncoder) {
+        this.profesorRepository = profesorRepository;
+        this.usuarioRepository = usuarioRepository;
+        this.passwordEncoder = passwordEncoder;
+    }
 
     /**
      * Obtener todos los profesores supervisores

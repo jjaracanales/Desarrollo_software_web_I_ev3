@@ -3,7 +3,6 @@ package com.colegio.practicas.controller;
 import com.colegio.practicas.model.Empresa;
 import com.colegio.practicas.repository.EmpresaRepository;
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -15,11 +14,14 @@ import java.util.List;
  */
 @RestController
 @RequestMapping("/api/empresas")
-@RequiredArgsConstructor
 @CrossOrigin(origins = "*")
 public class EmpresaController {
 
     private final EmpresaRepository empresaRepository;
+
+    public EmpresaController(EmpresaRepository empresaRepository) {
+        this.empresaRepository = empresaRepository;
+    }
 
     /**
      * Obtener todas las empresas

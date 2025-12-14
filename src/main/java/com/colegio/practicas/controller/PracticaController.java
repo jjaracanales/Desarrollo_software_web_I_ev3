@@ -3,7 +3,6 @@ package com.colegio.practicas.controller;
 import com.colegio.practicas.dto.PracticaDTO;
 import com.colegio.practicas.service.PracticaService;
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -15,11 +14,14 @@ import java.util.List;
  */
 @RestController
 @RequestMapping("/api/practicas")
-@RequiredArgsConstructor
 @CrossOrigin(origins = "*")
 public class PracticaController {
 
     private final PracticaService practicaService;
+
+    public PracticaController(PracticaService practicaService) {
+        this.practicaService = practicaService;
+    }
 
     /**
      * Crear nueva práctica

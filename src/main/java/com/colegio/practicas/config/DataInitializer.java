@@ -12,7 +12,6 @@ import com.colegio.practicas.repository.JefeDirectoRepository;
 import com.colegio.practicas.repository.PracticaRepository;
 import com.colegio.practicas.repository.ProfesorSupervisorRepository;
 import com.colegio.practicas.repository.UsuarioRepository;
-import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
@@ -24,7 +23,6 @@ import java.time.LocalDate;
  * Se ejecuta automáticamente al iniciar la aplicación
  */
 @Component
-@RequiredArgsConstructor
 public class DataInitializer implements CommandLineRunner {
 
     private final UsuarioRepository usuarioRepository;
@@ -34,6 +32,19 @@ public class DataInitializer implements CommandLineRunner {
     private final JefeDirectoRepository jefeDirectoRepository;
     private final PracticaRepository practicaRepository;
     private final PasswordEncoder passwordEncoder;
+
+    public DataInitializer(UsuarioRepository usuarioRepository, EstudianteRepository estudianteRepository,
+            ProfesorSupervisorRepository profesorRepository, EmpresaRepository empresaRepository,
+            JefeDirectoRepository jefeDirectoRepository, PracticaRepository practicaRepository,
+            PasswordEncoder passwordEncoder) {
+        this.usuarioRepository = usuarioRepository;
+        this.estudianteRepository = estudianteRepository;
+        this.profesorRepository = profesorRepository;
+        this.empresaRepository = empresaRepository;
+        this.jefeDirectoRepository = jefeDirectoRepository;
+        this.practicaRepository = practicaRepository;
+        this.passwordEncoder = passwordEncoder;
+    }
 
     @Override
     public void run(String... args) {

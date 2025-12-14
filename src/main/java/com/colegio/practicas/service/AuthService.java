@@ -5,7 +5,6 @@ import com.colegio.practicas.dto.LoginRequest;
 import com.colegio.practicas.model.Usuario;
 import com.colegio.practicas.repository.UsuarioRepository;
 import com.colegio.practicas.security.JwtUtil;
-import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -17,12 +16,18 @@ import org.springframework.transaction.annotation.Transactional;
  * Servicio de autenticación
  */
 @Service
-@RequiredArgsConstructor
 public class AuthService {
 
     private final UsuarioRepository usuarioRepository;
     private final AuthenticationManager authenticationManager;
     private final JwtUtil jwtUtil;
+
+    public AuthService(UsuarioRepository usuarioRepository, AuthenticationManager authenticationManager,
+            JwtUtil jwtUtil) {
+        this.usuarioRepository = usuarioRepository;
+        this.authenticationManager = authenticationManager;
+        this.jwtUtil = jwtUtil;
+    }
 
     /**
      * Autenticar usuario y generar token JWT

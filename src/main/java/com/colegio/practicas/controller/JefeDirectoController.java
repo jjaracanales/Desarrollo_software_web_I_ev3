@@ -5,7 +5,6 @@ import com.colegio.practicas.model.JefeDirecto;
 import com.colegio.practicas.repository.EmpresaRepository;
 import com.colegio.practicas.repository.JefeDirectoRepository;
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -17,12 +16,16 @@ import java.util.List;
  */
 @RestController
 @RequestMapping("/api/jefes-directos")
-@RequiredArgsConstructor
 @CrossOrigin(origins = "*")
 public class JefeDirectoController {
 
     private final JefeDirectoRepository jefeDirectoRepository;
     private final EmpresaRepository empresaRepository;
+
+    public JefeDirectoController(JefeDirectoRepository jefeDirectoRepository, EmpresaRepository empresaRepository) {
+        this.jefeDirectoRepository = jefeDirectoRepository;
+        this.empresaRepository = empresaRepository;
+    }
 
     /**
      * Obtener todos los jefes directos

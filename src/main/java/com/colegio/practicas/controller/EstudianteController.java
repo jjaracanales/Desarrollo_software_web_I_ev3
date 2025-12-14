@@ -5,7 +5,6 @@ import com.colegio.practicas.model.Usuario;
 import com.colegio.practicas.repository.EstudianteRepository;
 import com.colegio.practicas.repository.UsuarioRepository;
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -18,13 +17,19 @@ import java.util.List;
  */
 @RestController
 @RequestMapping("/api/estudiantes")
-@RequiredArgsConstructor
 @CrossOrigin(origins = "*")
 public class EstudianteController {
 
     private final EstudianteRepository estudianteRepository;
     private final UsuarioRepository usuarioRepository;
     private final PasswordEncoder passwordEncoder;
+
+    public EstudianteController(EstudianteRepository estudianteRepository, UsuarioRepository usuarioRepository,
+            PasswordEncoder passwordEncoder) {
+        this.estudianteRepository = estudianteRepository;
+        this.usuarioRepository = usuarioRepository;
+        this.passwordEncoder = passwordEncoder;
+    }
 
     /**
      * Obtener todos los estudiantes

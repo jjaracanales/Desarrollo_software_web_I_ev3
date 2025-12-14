@@ -4,7 +4,6 @@ import com.colegio.practicas.dto.PracticaDTO;
 import com.colegio.practicas.exception.ResourceNotFoundException;
 import com.colegio.practicas.model.*;
 import com.colegio.practicas.repository.*;
-import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -16,7 +15,6 @@ import java.util.stream.Collectors;
  * Servicio de lógica de negocio para Prácticas
  */
 @Service
-@RequiredArgsConstructor
 public class PracticaService {
 
     private final PracticaRepository practicaRepository;
@@ -24,6 +22,16 @@ public class PracticaService {
     private final JefeDirectoRepository jefeDirectoRepository;
     private final ProfesorSupervisorRepository profesorSupervisorRepository;
     private final AuthService authService;
+
+    public PracticaService(PracticaRepository practicaRepository, EstudianteRepository estudianteRepository,
+            JefeDirectoRepository jefeDirectoRepository, ProfesorSupervisorRepository profesorSupervisorRepository,
+            AuthService authService) {
+        this.practicaRepository = practicaRepository;
+        this.estudianteRepository = estudianteRepository;
+        this.jefeDirectoRepository = jefeDirectoRepository;
+        this.profesorSupervisorRepository = profesorSupervisorRepository;
+        this.authService = authService;
+    }
 
     /**
      * Crear nueva práctica
